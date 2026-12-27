@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DevEN 1.0.0 — Power System Analysis Platform</title>
+  <title>DevEN 1.0.0 — devenui &amp; devenpy Power System Analysis Platform</title>
   <link rel="icon" type="image/x-icon" href="assets/DevEN.ico" />
   <style>
     :root {
@@ -15,6 +15,7 @@
       --green: #0f7a40;
       --green-dark: #0a5f31;
       --blue: #1e569e;
+      --blue-dark: #164078;
       --code-bg: #111317;
       --code-ink: #eef2f6;
       --radius: 10px;
@@ -29,20 +30,15 @@
     }
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
     header {
       background: #0d0e11;
       color: #fff;
       border-bottom: 4px solid var(--green);
-      padding: 48px 0 42px;
+      padding: 46px 0 42px;
     }
     .hero { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .hero img {
-      width: 84px;
-      height: 84px;
-      border-radius: 18px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-    }
+    .hero img { width: 82px; height: 82px; border-radius: 18px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
     .hero h1 { margin: 0; font-size: 2.35rem; letter-spacing: -0.02em; }
     .ver {
       display: inline-block;
@@ -52,75 +48,89 @@
       padding: 3px 10px;
       border-radius: 999px;
       background: rgba(15, 122, 64, 0.25);
-      border: 1px solid rgba(90, 210, 140, 0.4);
+      border: 1px solid rgba(90, 210, 140, 0.45);
       color: #9ff0bf;
       vertical-align: middle;
     }
-    .hero p { margin: 8px 0 0; color: #c7cdd6; max-width: 680px; font-size: 1.05rem; }
-    .cta-row { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero p { margin: 8px 0 0; color: #c7cdd6; max-width: 720px; font-size: 1.03rem; }
+    .dual-hero {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .product-hero {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .product-hero h3 { margin: 0 0 6px; font-size: 1.25rem; color: #fff; }
+    .product-hero p { margin: 0 0 14px; color: #c7cdd6; font-size: 0.93rem; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
+      gap: 7px;
+      padding: 9px 15px;
       border-radius: 7px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.89rem;
       border: 1px solid transparent;
       text-decoration: none !important;
       transition: transform 0.12s ease, background 0.12s ease;
     }
     .btn:hover { transform: translateY(-1px); }
-    .btn-primary { background: var(--green); color: #fff; }
-    .btn-primary:hover { background: var(--green-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: var(--green-dark); }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-blue:hover { background: var(--blue-dark); }
     .btn-light { background: #fff; color: #111317; }
-    .btn-outline { border-color: #4b5360; color: #f0f3f7; background: transparent; }
+    .btn-outline { border-color: #545d6b; color: #f0f3f7; background: transparent; }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-    section { padding: 38px 0 8px; }
+    section { padding: 36px 0 8px; }
     h2 {
-      font-size: 1.45rem;
+      font-size: 1.42rem;
       margin: 0 0 14px;
       padding-left: 12px;
       border-left: 4px solid var(--green);
       letter-spacing: -0.01em;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 16px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px 20px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     }
-    .card h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+    .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.91rem; }
+    .card li { margin: 3px 0; }
     .badge {
       display: inline-block;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--blue);
       background: #eaf2fd;
       border: 1px solid #cce0fa;
       border-radius: 5px;
       padding: 2px 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.93rem; }
-    .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
-    .card li { margin: 4px 0; }
+    .badge-g { color: var(--green); background: #eaf7f0; border-color: #bfe6cf; }
     pre {
       background: var(--code-bg);
       color: var(--code-ink);
-      padding: 15px 18px;
+      padding: 14px 16px;
       border-radius: 8px;
       overflow-x: auto;
       font-family: Consolas, "Cascadia Code", monospace;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      margin: 10px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.48;
+      margin: 8px 0 0;
     }
     table {
       width: 100%;
@@ -129,10 +139,10 @@
       border: 1px solid var(--line);
       border-radius: var(--radius);
       overflow: hidden;
-      font-size: 0.92rem;
+      font-size: 0.89rem;
     }
-    th { background: #111317; color: #fff; text-align: left; padding: 10px 14px; font-weight: 600; }
-    td { padding: 10px 14px; border-top: 1px solid var(--line); color: var(--muted); }
+    th { background: #111317; color: #fff; text-align: left; padding: 9px 13px; font-weight: 600; }
+    td { padding: 9px 13px; border-top: 1px solid var(--line); color: var(--muted); vertical-align: top; }
     td:first-child { color: var(--ink); font-weight: 600; }
     tr:nth-child(even) td { background: #fafbfc; }
     .note {
@@ -140,8 +150,8 @@
       border: 1px solid #eadba0;
       border-left: 4px solid #c99714;
       border-radius: 7px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
+      padding: 13px 16px;
+      font-size: 0.89rem;
       color: #4f4318;
       margin-top: 12px;
     }
@@ -163,117 +173,169 @@
         <img src="assets/DevEN.png" alt="DevEN Logo" />
         <div>
           <h1>DevEN <span class="ver">v1.0.0</span></h1>
-          <p>Independent pure-Rust power system analysis platform — desktop workstation (<strong>devenui</strong>), headless calculation engine &amp; Python API (<strong>devenpy</strong>), and standalone format conversion.</p>
+          <p>Independent pure-Rust power system analysis platform powered by <strong>SuiteSparse KLU</strong> and <strong>Rayon</strong> multi-threading. Built for high-speed engineering analysis through both a full desktop workstation (<strong>devenui</strong>) and a fast native Python &amp; CLI engine (<strong>devenpy</strong>).</p>
         </div>
       </div>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe">Download Installer (.exe · 35 MB)</a>
-        <a class="btn btn-light" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip">Download Portable (.zip · 52 MB)</a>
-        <a class="btn btn-outline" href="https://pypi.org/project/devenui/1.0.0/">PyPI: devenui</a>
-        <a class="btn btn-outline" href="https://github.com/DevEN-PS/DevEN/tree/main/devenui_portable">Browse Portable Folder</a>
+
+      <div class="dual-hero">
+        <div class="product-hero">
+          <h3>devenui &mdash; Desktop UI + All Engines</h3>
+          <p>Interactive Single-Line Diagrams (SLD), geographic network map, spreadsheet editor, result sheets, scripting console, and all built-in calculation engines in one workstation.</p>
+          <div class="cta-row">
+            <a class="btn btn-green" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe">Installer (.exe · 35 MB)</a>
+            <a class="btn btn-light" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip">Portable (.zip)</a>
+            <a class="btn btn-outline" href="https://pypi.org/project/devenui/1.0.0/">PyPI: devenui</a>
+          </div>
+        </div>
+        <div class="product-hero">
+          <h3>devenpy &mdash; Fast Engine, CLI &amp; Python API</h3>
+          <p>Compiled Rust solvers exposed directly to Python 3.9&ndash;3.14 (ABI3) and C/CLI (<code>deven_solve.exe</code>) with GIL release and KLU symbolic reuse for large batch automation.</p>
+          <div class="cta-row">
+            <a class="btn btn-blue" href="https://pypi.org/project/devenpy/">PyPI: devenpy</a>
+            <a class="btn btn-light" href="documents/DevEN_API_Reference_devenpy.pdf">API Reference (PDF)</a>
+            <a class="btn btn-outline" href="documents/DevEN_Technical_Reference_Manual.pdf">Formulas &amp; Methods</a>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section>
-      <h2>Platform Components</h2>
-      <div class="grid">
+      <h2>Fast Python Install &amp; Quick Start</h2>
+      <div class="grid-2">
         <div class="card">
-          <h3>devenui</h3>
-          <span class="badge">Desktop UI + All Engines · v1.0.0</span>
-          <p>Full graphical workstation with interactive SLD, geographic network map, spreadsheet editor, result sheets, scripting console, and all built-in solvers.</p>
-          <ul>
-            <li>Launch via <code>DevEN.exe</code>, <code>DevEN.py</code>, or <code>pip install devenui</code></li>
-            <li>Dynamic library architecture: <code>deven_ui.dll</code> + <code>deven_ui.pyd</code></li>
-            <li>Native compressed SQLite <code>.deven</code> project format</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>devenpy</h3>
-          <span class="badge">Engine &amp; Python API · v1.0.0</span>
-          <p>Calculation engine without the desktop interface — delivered as <code>devenpy.pyd</code>, <code>devenpy.dll</code>, and CLI runner <code>deven_solve.exe</code>.</p>
-          <ul>
-            <li>High-speed automated batch workflows &amp; CI pipelines</li>
-            <li>SuiteSparse KLU sparse direct linear solver (<code>deven_klu.dll</code>)</li>
-            <li>Python 3.9–3.14 ABI3 Windows x64 support</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>Format Conversion</h3>
-          <span class="badge">deven_convert.dll · Standalone</span>
-          <p>Independent bidirectional converter built purely from file format specifications with zero third-party product libraries or SDKs.</p>
-          <ul>
-            <li><code>.sav</code> / <code>.cnv</code> &rarr; <code>.rawx</code> &nbsp;|&nbsp; <code>.raw</code> &rarr; <code>.rawx</code></li>
-            <li><code>.pscx</code> &rarr; <code>.rawx</code> &nbsp;|&nbsp; <code>.rawx</code> / <code>.raw</code> / <code>.sav</code> &rarr; <code>.pscx</code></li>
-            <li>Standalone repo: <a href="https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion">Conversion Tool</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Install &amp; Quick Start</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Install from PyPI</h3>
+          <span class="badge badge-g">devenui &middot; Desktop Workstation</span>
+          <h3>Install &amp; Launch UI</h3>
           <pre>pip install devenui
 
-# Launch desktop UI
+# Launch desktop workstation
 devenui
-
-# Open a case directly
 devenui "C:\cases\IEEE14.deven"
-devenui --docs</pre>
+devenui "case14.raw" --script run.dvs --auto-exit
+devenui --docs
+
+# Portable executable
+DevEN.exe "C:\cases\IEEE14.rawx"</pre>
         </div>
         <div class="card">
-          <h3>Portable / Installer Launch</h3>
-          <pre>DevEN.exe "C:\cases\IEEE14.deven"
-DevEN.exe "case14.raw" --script run.dvs --auto-exit
+          <span class="badge">devenpy &middot; Headless Engine &amp; API</span>
+          <h3>Install &amp; Run in Python</h3>
+          <pre>pip install devenpy
 
-python DevEN.py "C:\cases\IEEE14.rawx"
-python -c "import devenui; devenui.launch('IEEE14.deven')"</pre>
+python -c "
+import devenpy
+c = devenpy.PyCase()
+c.load('IEEE14.sav')
+c.solve_load_flow(method='nr', tol=1e-5)
+print(c.kcl_report())
+c.save_deven('IEEE14_solved.deven')
+"
+
+# Or standalone CLI runner
+deven_solve.exe IEEE14.raw --study lfa --method nr</pre>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>Integrated Study Engines</h2>
+      <h2>Integrated Studies &amp; Numerical Methods</h2>
       <table>
         <thead>
-          <tr><th>Study</th><th>Code</th><th>Key Capabilities</th></tr>
+          <tr><th>Study</th><th>Code</th><th>Methods, Standards &amp; Capabilities</th></tr>
         </thead>
         <tbody>
-          <tr><td>Load Flow Analysis</td><td>LFA</td><td>Full Newton-Raphson, Fast Decoupled (FDXB/FDBX), Dishonest NR, DC, Q-limits, remote voltage control, taps, shunts, FACTS &amp; HVDC</td></tr>
-          <tr><td>Short Circuit Study</td><td>SCS</td><td>3-Phase, SLG, LL, DLG faults (Ik'', ip, Ib, Idc, Ith, Sk), X/R ratio, multi-bus screening</td></tr>
-          <tr><td>3-Phase Unbalanced</td><td>3PH</td><td>4-wire / 3-wire unbalanced flow with neutral and ground return</td></tr>
-          <tr><td>Harmonic Analysis</td><td>HA</td><td>Frequency scan, harmonic current injection, THD/IHD distortion, filter libraries</td></tr>
-          <tr><td>Arc Flash Hazard</td><td>AF</td><td>Incident energy, arc-flash boundary, PPE category screening</td></tr>
-          <tr><td>Contingency Screening</td><td>N-m</td><td>N-1, N-2, N-3, and N-m batch outages with element filters, stop button &amp; wide CSV/sheet output</td></tr>
-          <tr><td>P-V &amp; Q-V Stability</td><td>PV / QV</td><td>Single-bus active/reactive sweeps, live interactive plots, Q-limits &amp; CSV/Excel export</td></tr>
-          <tr><td>Hosting Capacity</td><td>HC</td><td>Bisection &amp; step methods, N-0 + N-1 feasibility checks, thermal/voltage &amp; multi-hop limits</td></tr>
-          <tr><td>Dynamics / EMT (Opt.)</td><td>DYN / EMT</td><td>Hidden by default; enable via <em>Settings &rarr; Dynamic...</em> (<code>deven_dy_solver.dll</code>)</td></tr>
+          <tr><td>Load Flow Analysis</td><td>LFA</td><td>Full Newton-Raphson (<code>nr</code>), Fast Decoupled (<code>fdxb</code>/<code>fdbx</code>), Dishonest/Shamanskii NR, Gauss-Seidel (<code>gs</code>), DC Load Flow (<code>dc</code>); Q-limits, remote V control, discrete LTC taps, switched shunts, FACTS/HVDC, KCL audit</td></tr>
+          <tr><td>Short Circuit Study</td><td>SCS</td><td>IEC 60909 &amp; ANSI/IEEE C37 sequence networks (Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>0</sub> + mutual coupling); 3-Phase, SLG, LL, DLG faults; Ik&Prime;, i<sub>p</sub>, I<sub>b</sub>, I<sub>dc</sub>, I<sub>th</sub>, S<sub>k</sub>, breaker duty</td></tr>
+          <tr><td>3-Phase Unbalanced</td><td>3PH</td><td>True Current Injection Method (FCIM); 3-wire (a,b,c), 4-wire (a,b,c,n), and 5-wire (a,b,c,n,g) explicit neutral/earth modeling</td></tr>
+          <tr><td>Harmonic Analysis</td><td>HA</td><td>IEEE 519-2022; CIM, Iterative Norton (INC), Sherman-Morrison Z-bus rank-1, and parallel Rayon frequency scan; THD<sub>V</sub>, TDD<sub>I</sub>, parallel/series resonance detection</td></tr>
+          <tr><td>Arc Flash Hazard</td><td>AF</td><td>IEEE 1584-2018 (VCB/VCBB/HCB/VOA/HOA), NFPA 70E-2024, CSA Z462, and Ralph Lee high-voltage fallback (&gt;15 kV)</td></tr>
+          <tr><td>Contingency Screening</td><td>N-m</td><td>Multi-threaded N-1, N-2, N-3, and generalized N-m outages; multi-row element filters, cooperative Stop button, island policy, wide CSV &amp; result sheets</td></tr>
+          <tr><td>P-V &amp; Q-V Stability</td><td>PV / QV</td><td>Single-bus active/reactive sweeps, live interactive plots, Q-limit clamping, constant Q / PF / V-control / custom Q-P modes, documented <code>Q_margin</code> &amp; CPF turning-point checks</td></tr>
+          <tr><td>Hosting Capacity</td><td>HC</td><td>Bisection, Fixed-Step, and Dynamic Greedy Sequential allocation; N-0 + N-1 verification at each MW, thermal/voltage/SCS constraints, time budget</td></tr>
+          <tr><td>Dynamics / EMT (Opt.)</td><td>DYN / EMT</td><td>Isolated <code>deven_dy_solver.dll</code>: RMS (ITR + 2BE), 3-phase Dommel EMT (CDA, Bergeron lines, ZnO arresters, AVM), Hybrid RMS&ndash;EMT co-simulation</td></tr>
         </tbody>
       </table>
+    </section>
+
+    <section>
+      <h2>Supported File Formats (Import &amp; Export)</h2>
+      <table>
+        <thead>
+          <tr><th>Extension</th><th>Import</th><th>Export</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>.deven / .db</td><td>Yes</td><td>Yes</td><td>Native compressed SQLite project (network + SLD + settings + results + dynamic blocks)</td></tr>
+          <tr><td>.sav / .cnv</td><td>Yes</td><td>No</td><td>Binary saved cases (v32.1, v33&ndash;v35, v35.6+/v36 layouts)</td></tr>
+          <tr><td>.raw</td><td>Yes</td><td>Yes</td><td>Section-based ASCII network format (v32&ndash;v35)</td></tr>
+          <tr><td>.rawx</td><td>Yes</td><td>Yes</td><td>Canonical JSON network format (with lenient read sanitizer for malformed tabs/quotes)</td></tr>
+          <tr><td>.pscx</td><td>Yes</td><td>Yes*</td><td>XML schematic project (*bidirectional conversion via <code>deven_convert.dll</code>)</td></tr>
+          <tr><td>.dyr / .seq / .har / .iec</td><td>Yes</td><td>No</td><td>Dynamic parameters, sequence impedances, harmonic spectra, and fault data</td></tr>
+          <tr><td>.xlsx / .csv / .json</td><td>Yes</td><td>Yes</td><td>Spreadsheets, structured data exchange, and result sheet exports</td></tr>
+          <tr><td>.pdf / .svg / .dxf / .dwg</td><td>No</td><td>Yes</td><td>Vector &amp; CAD single-line diagram exports</td></tr>
+          <tr><td>.doc / .pptx / .html / .txt</td><td>No</td><td>Yes</td><td>Custom C/C++/Rust DLL export plugin formats</td></tr>
+          <tr><td>.dvs / .dvjson / .idv</td><td>Yes</td><td>Yes</td><td>Automation recording &amp; replay scripts</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Supported Network Elements &amp; Capacity</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Network Elements (14 Core Types)</h3>
+          <ul>
+            <li>Buses (PQ, PV, Slack, Isolated; base kV, shunt G/B, infeed S<sub>k</sub>/R/X)</li>
+            <li>AC Lines &amp; 2-Winding Transformers (complex tap <em>t = a&middot;e<sup>j&phi;</sup></em>, &pi;-model, Rate A/B/C)</li>
+            <li>3-Winding Transformers (pairwise R/X star equivalent) &amp; LTC Tap Changers</li>
+            <li>Generators (P/Q/V limits, remote voltage bus control, MVA base)</li>
+            <li>Loads with ZIP voltage-dependent models &amp; sequence components</li>
+            <li>Fixed Shunts (G/B, G<sub>0</sub>/B<sub>0</sub>) &amp; Switched Shunts (fixed/discrete/continuous)</li>
+            <li>2-Terminal HVDC, VSC-HVDC, Multi-Terminal DC systems</li>
+            <li>FACTS (SVC, STATCOM, Series, UPFC), Induction Machines, Zero-Seq Mutual Couplings</li>
+            <li>Area/Zone/Owner records, Switching Devices &amp; optional RMS/EMT Dynamic Blocks</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Editions, Bus Limits &amp; Conversion</h3>
+          <table>
+            <thead><tr><th>Tier</th><th>Bus Limit</th><th>Modules</th></tr></thead>
+            <tbody>
+              <tr><td>Community / Student</td><td>150 buses</td><td>Core studies</td></tr>
+              <tr><td>Licensed / Full</td><td>Unlimited</td><td>All modules (13,338+ bus tested)</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 12px;"><strong>Standalone Converter (<code>deven_convert.dll</code>):</strong> Bidirectional conversion across <code>.sav</code> / <code>.cnv</code> / <code>.raw</code> / <code>.rawx</code> &harr; <code>.pscx</code> built purely from format specs with zero third-party libraries. Also available at <a href="https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion">Conversion Repo</a>.</p>
+        </div>
+      </div>
     </section>
 
     <section>
       <h2>Documentation (PDF Manuals)</h2>
       <div class="grid">
         <div class="card">
+          <span class="badge">Flagship Reference</span>
+          <h3>Technical Reference Manual</h3>
+          <p>Study-by-study equations, element data schemas, Jacobian/Z-bus/Dommel formulations, and standards.</p>
+          <a href="documents/DevEN_Technical_Reference_Manual.pdf">Open PDF &rarr;</a>
+        </div>
+        <div class="card">
+          <span class="badge badge-g">devenui</span>
           <h3>User Manual</h3>
-          <p>Workstation UI, SLD shortcuts, studies, result sheets, export plugins, and CLI options.</p>
-          <a href="documents/DevEN_User_Manual.pdf">Open DevEN_User_Manual.pdf &rarr;</a>
+          <p>Desktop workstation guide, SLD rules, shortcuts, imports/exports, plugins &amp; CLI flags.</p>
+          <a href="documents/DevEN_User_Manual.pdf">Open PDF &rarr;</a>
         </div>
         <div class="card">
-          <h3>API Reference (devenpy)</h3>
-          <p>Headless engine API, <code>deven_solve.exe</code> commands, supported file extensions, and Python examples.</p>
-          <a href="documents/DevEN_API_Reference_devenpy.pdf">Open DevEN_API_Reference_devenpy.pdf &rarr;</a>
+          <span class="badge">devenpy</span>
+          <h3>API Reference</h3>
+          <p>Complete categorized <code>PyCase</code> methods, <code>deven_solve.exe</code> CLI, and Python examples.</p>
+          <a href="documents/DevEN_API_Reference_devenpy.pdf">Open PDF &rarr;</a>
         </div>
         <div class="card">
+          <span class="badge">deven_convert.dll</span>
           <h3>Format Conversion Guide</h3>
-          <p>Bidirectional <code>.sav</code> / <code>.cnv</code> / <code>.raw</code> / <code>.rawx</code> &harr; <code>.pscx</code> element coverage &amp; C-ABI contract.</p>
-          <a href="documents/DevEN_Format_Conversion_Guide.pdf">Open DevEN_Format_Conversion_Guide.pdf &rarr;</a>
+          <p>Element-by-element mapping, impedance equations, format versions, and C-ABI JSON spec.</p>
+          <a href="documents/DevEN_Format_Conversion_Guide.pdf">Open PDF &rarr;</a>
         </div>
       </div>
     </section>
@@ -283,11 +345,11 @@ python -c "import devenui; devenui.launch('IEEE14.deven')"</pre>
       <div class="card">
         <ul>
           <li><strong>OS:</strong> Windows 10 / 11 (x64)</li>
-          <li><strong>Runtime:</strong> Microsoft Visual C++ 2015–2022 Redistributable (x64) (<code>vcruntime140.dll</code> / <code>msvcp140.dll</code> bundled)</li>
-          <li><strong>Optional:</strong> Python 3.9–3.14 (x64) for <code>pip install devenui</code>, <code>DevEN.py</code>, or <code>.pyd</code> imports</li>
+          <li><strong>Runtime:</strong> Microsoft Visual C++ 2015&ndash;2022 Redistributable (x64)</li>
+          <li><strong>Optional:</strong> Python 3.9&ndash;3.14 (x64) for <code>pip install devenui</code>, <code>pip install devenpy</code>, <code>DevEN.py</code>, or <code>.pyd</code> imports</li>
         </ul>
         <div class="note">
-          <strong>Certificate Note:</strong> All DevEN 1.0.0 binaries and <code>DevEN_Setup_1.0.0.exe</code> are Authenticode-signed with a <strong>self-signed</strong> SHA-256 certificate (DigiCert RFC 3161 timestamped). On a new PC or corporate laptop, Windows SmartScreen may show an Unknown Publisher prompt until an IT administrator imports <code>DevEN_CodeSign_Public.cer</code> (via <code>Install_DevEN_Certificate.ps1</code>) or allowlists the folder.
+          <strong>Certificate Note:</strong> All DevEN 1.0.0 binaries and <code>DevEN_Setup_1.0.0.exe</code> are Authenticode-signed with a <strong>self-signed</strong> SHA-256 certificate (DigiCert RFC 3161 timestamped). On a new PC or corporate laptop, Windows SmartScreen may show an Unknown Publisher prompt until IT imports <code>DevEN_CodeSign_Public.cer</code> (via <code>Install_DevEN_Certificate.ps1</code>) or allowlists the folder.
         </div>
       </div>
     </section>
@@ -298,7 +360,8 @@ python -c "import devenui; devenui.launch('IEEE14.deven')"</pre>
       <div>Copyright &copy; 2026 DevEN Systems &middot; Non-Commercial Standalone Use Only</div>
       <div>
         <a href="https://github.com/DevEN-PS/DevEN">GitHub</a> &nbsp;&middot;&nbsp;
-        <a href="https://pypi.org/project/devenui/1.0.0/">PyPI</a> &nbsp;&middot;&nbsp;
+        <a href="https://pypi.org/project/devenui/1.0.0/">PyPI: devenui</a> &nbsp;&middot;&nbsp;
+        <a href="https://pypi.org/project/devenpy/">PyPI: devenpy</a> &nbsp;&middot;&nbsp;
         <a href="mailto:devarajedeva2002@gmail.com">devarajedeva2002@gmail.com</a>
       </div>
     </div>
