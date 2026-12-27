@@ -30,8 +30,7 @@ Documentation (documents\)
 
 Capacity & System Requirements
 ------------------------------
-- Community / Student Edition: up to 150 buses (core modules)
-- Licensed / Full Edition: unlimited buses (13,338+ bus validated)
+- Unlimited buses (validated on 13,338+ bus, 25,704+ branch networks)
 - Windows 10 / 11 (x64)
 - Microsoft Visual C++ 2015-2022 Redistributable (x64)
 - Optional: Python 3.9-3.14 (x64) for pip install / DevEN.py / .pyd imports

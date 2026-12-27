@@ -90,14 +90,11 @@ deven_solve.exe IEEE14.deven --study scs --output IEEE14_scs.json
 
 ---
 
-## Supported Network Elements & Capacity Tiers
+## Supported Network Elements & Capacity
 
 **Elements:** Buses (`PQ`/`PV`/`Slack`/`Isolated`, base kV, shunt G/B, infeed `Sk`/`R/X`), AC Lines & 2W Transformers (complex tap `t = a·e^(jφ)`, π-model, `Rate A/B/C`), 3W Transformers (pairwise star equivalent), LTC Tap Changers, Generators (P/Q/V limits, remote bus control), Loads with ZIP voltage models & sequence data, Fixed Shunts (`G/B`, `G0/B0`), Switched Shunts (fixed/discrete/continuous), 2-Terminal HVDC, VSC-HVDC, Multi-Terminal DC, FACTS (`SVC`/`STATCOM`/`Series`/`UPFC`), Induction Machines, Zero-Sequence Mutual Couplings, Area/Zone/Owner records, Switching Devices, and optional RMS/EMT Dynamic Blocks.
 
-| Edition / Tier | Bus Capacity | Modules |
-| :--- | :---: | :--- |
-| **Community / Student** | Up to **150 buses** | Core study modules |
-| **Licensed / Full** | **Unlimited buses** | All modules (validated on 13,338+ bus, 25,704+ branch networks) |
+**Network Capacity:** **Unlimited buses** and all study modules (validated on 13,338+ bus, 25,704+ branch networks).
 
 ---
 
