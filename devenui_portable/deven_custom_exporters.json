@@ -1,0 +1,21 @@
+﻿{
+  "version": 1,
+  "rows": [
+    {
+      "dll_path": "Custom_Export_Plugins/01_C_PDF_and_Word/deven_c_pdf_word.dll",
+      "checked_format_ids": ["pdf", "word"]
+    },
+    {
+      "dll_path": "Custom_Export_Plugins/02_Cpp_Excel_and_CSV/deven_cpp_excel_csv.dll",
+      "checked_format_ids": ["excel", "csv"]
+    },
+    {
+      "dll_path": "Custom_Export_Plugins/03_Rust_TXT_and_PPT/deven_rust_txt_ppt.dll",
+      "checked_format_ids": ["txt", "ppt"]
+    },
+    {
+      "dll_path": "Custom_Export_Plugins/04_Rust_SVG_and_HTML/deven_rust_svg_html.dll",
+      "checked_format_ids": ["svg", "html"]
+    }
+  ]
+}

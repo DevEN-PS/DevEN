@@ -1,3 +1,0 @@
-"""
-DevEN Documentation Package
-"""

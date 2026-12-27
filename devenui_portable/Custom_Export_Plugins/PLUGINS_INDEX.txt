@@ -1,0 +1,43 @@
+================================================================================
+DevEN Studio — Organized Multi-Language Custom Export DLL Plugins
+================================================================================
+
+Folder Layout (Organized by Implementation Language & Export Formats):
+
+1) 01_C_PDF_and_Word\
+   - Language : Pure C99 (MSVC cl.exe)
+   - Source   : c_pdf_word_plugin.c
+   - DLL      : deven_c_pdf_word.dll
+   - Formats  :
+       * pdf  -> Executive Vector PDF Report (.pdf)
+       * word -> Word Engineering Report (.doc WordprocessingML XML)
+
+2) 02_Cpp_Excel_and_CSV\
+   - Language : C++17 (MSVC cl.exe /EHsc)
+   - Source   : cpp_excel_csv_plugin.cpp
+   - DLL      : deven_cpp_excel_csv.dll
+   - Formats  :
+       * excel -> Excel Multi-Sheet Workbook (.xls SpreadsheetML XML)
+       * csv   -> Multi-Table Engineering CSV (.csv)
+
+3) 03_Rust_TXT_and_PPT\
+   - Language : Pure Rust (rustc --crate-type cdylib -O)
+   - Source   : rust_txt_ppt_plugin.rs
+   - DLL      : deven_rust_txt_ppt.dll
+   - Formats  :
+       * txt -> ASCII Engineering Summary & Alert Report (.txt)
+       * ppt -> Executive PowerPoint Presentation Deck (.pptx OOXML ZIP)
+
+4) 04_Rust_SVG_and_HTML\
+   - Language : Pure Rust (rustc --crate-type cdylib -O)
+   - Source   : rust_svg_html_plugin.rs
+   - DLL      : deven_rust_svg_html.dll
+   - Formats  :
+       * svg  -> Scalable Vector Analytics Dashboard (.svg)
+       * html -> Interactive Offline HTML5 Report (.html)
+
+How to use in DevEN Studio:
+  Open Results -> Custom Export (.DLL) -> click "Browse .dll" (or "+ Add DLL Row"
+  to load multiple DLLs side by side) and pick any of the compiled .dll files
+  above. Checked checkboxes export all formats using the same base filename.
+================================================================================
