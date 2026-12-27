@@ -1,6 +1,6 @@
 # DevEN 1.0.0 — `devenui` & `devenpy` Power System Analysis Platform
 
-[![PyPI devenui](https://img.shields.io/pypi/v/devenui?label=PyPI%20devenui&color=0f7a40)](https://pypi.org/project/devenui/1.0.0/)
+[![PyPI devenui](https://img.shields.io/pypi/v/devenui?label=PyPI%20devenui&color=0f7a40)](https://pypi.org/project/devenui/)
 [![PyPI devenpy](https://img.shields.io/pypi/v/devenpy?label=PyPI%20devenpy&color=1e569e)](https://pypi.org/project/devenpy/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64-111317.svg)](https://github.com/DevEN-PS/DevEN/releases/tag/v1.0.0)
 [![License](https://img.shields.io/badge/License-Non--Commercial%20Standalone-red.svg)](LICENSE)
@@ -94,7 +94,7 @@ deven_solve.exe IEEE14.deven --study scs --output IEEE14_scs.json
 
 **Elements:** Buses (`PQ`/`PV`/`Slack`/`Isolated`, base kV, shunt G/B, infeed `Sk`/`R/X`), AC Lines & 2W Transformers (complex tap `t = a·e^(jφ)`, π-model, `Rate A/B/C`), 3W Transformers (pairwise star equivalent), LTC Tap Changers, Generators (P/Q/V limits, remote bus control), Loads with ZIP voltage models & sequence data, Fixed Shunts (`G/B`, `G0/B0`), Switched Shunts (fixed/discrete/continuous), 2-Terminal HVDC, VSC-HVDC, Multi-Terminal DC, FACTS (`SVC`/`STATCOM`/`Series`/`UPFC`), Induction Machines, Zero-Sequence Mutual Couplings, Area/Zone/Owner records, Switching Devices, and optional RMS/EMT Dynamic Blocks.
 
-**Network Capacity:** **Unlimited buses** and all study modules (validated on 13,338+ bus, 25,704+ branch networks).
+**Network Capacity:** **Unlimited buses** across all study modules.
 
 ---
 
@@ -102,7 +102,7 @@ deven_solve.exe IEEE14.deven --study scs --output IEEE14_scs.json
 
 - [**DevEN_Technical_Reference_Manual.pdf**](documents/DevEN_Technical_Reference_Manual.pdf) — Full formulas, element-by-element data schemas, admittance/sequence/harmonic/arc-flash/contingency/P-V/Q-V/HC/RMS/EMT equations
 - [**DevEN_User_Manual.pdf**](documents/DevEN_User_Manual.pdf) — `devenui` workstation guide, SLD rules, shortcuts, plugins, CLI flags
-- [**DevEN_API_Reference_devenpy.pdf**](documents/DevEN_API_Reference_devenpy.pdf) — Complete `devenpy` `PyCase` method reference, `deven_solve.exe` CLI & Python workflows
+- [**DevEN_API_Reference_devenpy.pdf**](documents/DevEN_API_Reference_devenpy.pdf) — Complete 27-page `devenpy` `PyCase` API & theory manual (element editing, study equations, report exports, `deven_solve.exe` CLI & Python workflows)
 - [**DevEN_Format_Conversion_Guide.pdf**](documents/DevEN_Format_Conversion_Guide.pdf) — Bidirectional `.sav`/`.cnv`/`.raw`/`.rawx` ↔ `.pscx` mapping, equations & C-ABI spec
 
 ---

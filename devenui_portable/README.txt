@@ -30,7 +30,7 @@ Documentation (documents\)
 
 Capacity & System Requirements
 ------------------------------
-- Unlimited buses (validated on 13,338+ bus, 25,704+ branch networks)
+- Unlimited buses across all study modules
 - Windows 10 / 11 (x64)
 - Microsoft Visual C++ 2015-2022 Redistributable (x64)
 - Optional: Python 3.9-3.14 (x64) for pip install / DevEN.py / .pyd imports
@@ -42,5 +42,5 @@ self-signed DevEN Systems SHA-256 certificate (DigiCert RFC 3161 timestamp).
 On external or corporate PCs, run Install_DevEN_Certificate.ps1 (public .cer
 only; no private key shipped) or ask IT to allowlist the installation folder.
 
-Copyright (C) 2026 DevEN Systems. All rights reserved.
+Copyright (C) 2026 DevEN · Bengaluru, India. All rights reserved.
 Non-Commercial, Standalone-Use-Only.

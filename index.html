@@ -3,362 +3,1075 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DevEN 1.0.0 — devenui &amp; devenpy Power System Analysis Platform</title>
+  <title>DevEN — Develop Electric Network</title>
   <link rel="icon" type="image/x-icon" href="assets/DevEN.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f8fa;
-      --surface: #ffffff;
-      --ink: #111317;
-      --muted: #525965;
-      --line: #dde2e8;
-      --green: #0f7a40;
-      --green-dark: #0a5f31;
-      --blue: #1e569e;
-      --blue-dark: #164078;
-      --code-bg: #111317;
-      --code-ink: #eef2f6;
-      --radius: 10px;
+      --bg: #ffffff;
+      --ink: #0f1012;
+      --ink-soft: #4b4f56;
+      --ink-muted: #767b84;
+      --line: #e2e5e9;
+      --line-strong: #111214;
+      --surface: #fafafa;
+      --grid: rgba(17, 18, 20, 0.04);
+      --top-h: 64px;
+      --bot-h: 48px;
+      --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", "Consolas", monospace;
+      --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
     }
+
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-      background: var(--bg);
+      padding: 0;
+      background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.55;
+      font-family: var(--font-body);
+      min-height: 100%;
     }
-    a { color: var(--blue); text-decoration: none; }
+
+    /* Subtle engineering graph-paper grid matching reference template */
+    body {
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      padding-top: var(--top-h);
+      padding-bottom: calc(var(--bot-h) + 28px);
+    }
+
+    a { color: var(--ink); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
-    header {
-      background: #0d0e11;
-      color: #fff;
-      border-bottom: 4px solid var(--green);
-      padding: 46px 0 42px;
-    }
-    .hero { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .hero img { width: 82px; height: 82px; border-radius: 18px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
-    .hero h1 { margin: 0; font-size: 2.35rem; letter-spacing: -0.02em; }
-    .ver {
-      display: inline-block;
-      margin-left: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(15, 122, 64, 0.25);
-      border: 1px solid rgba(90, 210, 140, 0.45);
-      color: #9ff0bf;
-      vertical-align: middle;
-    }
-    .hero p { margin: 8px 0 0; color: #c7cdd6; max-width: 720px; font-size: 1.03rem; }
-    .dual-hero {
-      margin-top: 28px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+
+    /* FIXED TOP BAR */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--top-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--line-strong);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
       gap: 16px;
     }
-    .product-hero {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .product-hero h3 { margin: 0 0 6px; font-size: 1.25rem; color: #fff; }
-    .product-hero p { margin: 0 0 14px; color: #c7cdd6; font-size: 0.93rem; }
-    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex;
+
+    .brand {
+      display: flex;
       align-items: center;
-      gap: 7px;
-      padding: 9px 15px;
-      border-radius: 7px;
+      gap: 11px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 7px; flex-shrink: 0; }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      line-height: 1.05;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.28rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.56rem;
       font-weight: 600;
-      font-size: 0.89rem;
-      border: 1px solid transparent;
-      text-decoration: none !important;
-      transition: transform 0.12s ease, background 0.12s ease;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #046c4e;
+      margin-top: 2px;
     }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-green { background: var(--green); color: #fff; }
-    .btn-green:hover { background: var(--green-dark); }
-    .btn-blue { background: var(--blue); color: #fff; }
-    .btn-blue:hover { background: var(--blue-dark); }
-    .btn-light { background: #fff; color: #111317; }
-    .btn-outline { border-color: #545d6b; color: #f0f3f7; background: transparent; }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.08); }
-    section { padding: 36px 0 8px; }
-    h2 {
-      font-size: 1.42rem;
-      margin: 0 0 14px;
-      padding-left: 12px;
-      border-left: 4px solid var(--green);
-      letter-spacing: -0.01em;
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 15px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-    .card {
+    .nav-tabs::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      padding: 8px 13px;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    /* MAIN PAGE CONTAINER */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 28px 36px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* EDITORIAL HERO HEADING (matching uploaded template image) */
+    .slide-head {
+      margin-bottom: 34px;
+      padding-bottom: 26px;
+      border-bottom: 1px solid var(--line);
+    }
+    .slide-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .slide-bar {
+      width: 68px;
+      height: 5px;
+      margin: 18px 0 14px;
+    }
+    .slide-sub {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin: 0;
+    }
+
+    /* Per-tab heading colors ONLY at top of each sub-tab */
+    .c-overview { color: #046c4e; }
+    .b-overview { background: #68b812; }
+    .c-options  { color: #1e40af; }
+    .b-options  { background: #3b82f6; }
+    .c-studies  { color: #9a3412; }
+    .b-studies  { background: #ea580c; }
+    .c-gis      { color: #0f766e; }
+    .b-gis      { background: #14b8a6; }
+    .c-sld      { color: #4338ca; }
+    .b-sld      { background: #6366f1; }
+    .c-db       { color: #9f1239; }
+    .b-db       { background: #e11d48; }
+    .c-about    { color: #111214; }
+    .b-about    { background: #111214; }
+
+    /* MONOCHROME STRUCTURAL COMPONENTS */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .meta-k {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .meta-v {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 22px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1.5px solid var(--ink);
+      padding: 22px 24px;
+    }
+    .box-light {
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      padding: 20px 22px;
     }
-    .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
-    .card p { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
-    .card ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.91rem; }
-    .card li { margin: 3px 0; }
-    .badge {
+    .box h3, .box-light h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.22rem;
+      margin: 0 0 8px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .tag {
       display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--blue);
-      background: #eaf2fd;
-      border: 1px solid #cce0fa;
-      border-radius: 5px;
-      padding: 2px 8px;
-      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--ink);
+      padding: 2px 7px;
+      margin-bottom: 12px;
+      color: var(--ink);
     }
-    .badge-g { color: var(--green); background: #eaf7f0; border-color: #bfe6cf; }
-    pre {
-      background: var(--code-bg);
-      color: var(--code-ink);
-      padding: 14px 16px;
-      border-radius: 8px;
-      overflow-x: auto;
-      font-family: Consolas, "Cascadia Code", monospace;
-      font-size: 0.85rem;
-      line-height: 1.48;
+    .box p, .box-light p {
+      margin: 0 0 12px;
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+    .clean-list {
       margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 0.91rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
     }
+    .clean-list li { margin: 4px 0; }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 9px 14px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #fff !important;
+      text-decoration: none !important;
+      transition: background 0.12s, color 0.12s;
+    }
+    .btn:hover { background: #2c2e33; }
+    .btn.ghost {
+      background: #fff;
+      color: var(--ink) !important;
+    }
+    .btn.ghost:hover { background: #f2f3f5; }
+
+    pre {
+      background: #0f1012;
+      color: #f4f5f7;
+      font-family: var(--font-mono);
+      font-size: 0.81rem;
+      line-height: 1.52;
+      padding: 14px 16px;
+      margin: 12px 0 0;
+      overflow-x: auto;
+      border: 1px solid #0f1012;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      background: #f1f2f4;
+      padding: 1px 5px;
+      border: 1px solid var(--line);
+    }
+
+    /* SIMPLE MONOCHROME TABLES */
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      font-size: 0.89rem;
-    }
-    th { background: #111317; color: #fff; text-align: left; padding: 9px 13px; font-weight: 600; }
-    td { padding: 9px 13px; border-top: 1px solid var(--line); color: var(--muted); vertical-align: top; }
-    td:first-child { color: var(--ink); font-weight: 600; }
-    tr:nth-child(even) td { background: #fafbfc; }
-    .note {
-      background: #fffdf5;
-      border: 1px solid #eadba0;
-      border-left: 4px solid #c99714;
-      border-radius: 7px;
-      padding: 13px 16px;
-      font-size: 0.89rem;
-      color: #4f4318;
-      margin-top: 12px;
-    }
-    footer {
-      margin-top: 44px;
-      padding: 26px 0;
-      border-top: 1px solid var(--line);
+      margin-top: 16px;
       background: #fff;
-      color: var(--muted);
+      border: 1.5px solid var(--ink);
       font-size: 0.88rem;
     }
-    .foot-flex { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    th {
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: 10px 13px;
+    }
+    td {
+      padding: 9px 13px;
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    td:first-child { color: var(--ink); font-weight: 600; font-family: var(--font-mono); font-size: 0.82rem; }
+    tr:nth-child(even) td { background: var(--surface); }
+
+    /* STUDIES LEFT SIDEBAR LAYOUT */
+    .studies-layout {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .study-nav {
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      position: sticky;
+      top: calc(var(--top-h) + 20px);
+    }
+    .study-nav-hdr {
+      background: var(--ink);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+    }
+    .study-item {
+      width: 100%;
+      text-align: left;
+      appearance: none;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+      padding: 11px 14px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-body);
+      font-size: 0.89rem;
+      color: var(--ink-soft);
+      transition: background 0.12s, color 0.12s;
+    }
+    .study-item:last-child { border-bottom: none; }
+    .study-item:hover { background: #f4f5f7; color: var(--ink); }
+    .study-item.active {
+      background: var(--ink);
+      color: #fff;
+      font-weight: 600;
+    }
+    .study-item .code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.75;
+    }
+
+    .study-detail {
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      padding: 26px 28px;
+    }
+    .study-detail h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+    .eq-block {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      padding: 12px 16px;
+      margin: 14px 0;
+      white-space: pre-wrap;
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 28px 0 6px;
+    }
+
+    .doc-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .doc-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .doc-card strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      text-transform: uppercase;
+    }
+    .doc-card span { font-size: 0.83rem; color: var(--ink-soft); }
+    .doc-card a { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; }
+
+    /* FIXED BOTTOM BAR */
+    .bottombar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bot-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1.5px solid var(--line-strong);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      gap: 12px;
+    }
+    .bottom-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .bottom-links a { font-weight: 600; color: var(--ink); }
+
+    @media (max-width: 780px) {
+      .topbar { padding: 0 14px; }
+      main { padding: 28px 16px; }
+      .studies-layout { grid-template-columns: 1fr; }
+      .study-nav { position: static; }
+      .bottombar { padding: 0 14px; font-size: 0.68rem; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container">
-      <div class="hero">
-        <img src="assets/DevEN.png" alt="DevEN Logo" />
-        <div>
-          <h1>DevEN <span class="ver">v1.0.0</span></h1>
-          <p>Independent pure-Rust power system analysis platform powered by <strong>SuiteSparse KLU</strong> and <strong>Rayon</strong> multi-threading. Built for high-speed engineering analysis through both a full desktop workstation (<strong>devenui</strong>) and a fast native Python &amp; CLI engine (<strong>devenpy</strong>).</p>
-        </div>
-      </div>
 
-      <div class="dual-hero">
-        <div class="product-hero">
-          <h3>devenui &mdash; Desktop UI + All Engines</h3>
-          <p>Interactive Single-Line Diagrams (SLD), geographic network map, spreadsheet editor, result sheets, scripting console, and all built-in calculation engines in one workstation.</p>
-          <div class="cta-row">
-            <a class="btn btn-green" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe">Installer (.exe · 35 MB)</a>
-            <a class="btn btn-light" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip">Portable (.zip)</a>
-            <a class="btn btn-outline" href="https://pypi.org/project/devenui/1.0.0/">PyPI: devenui</a>
-          </div>
-        </div>
-        <div class="product-hero">
-          <h3>devenpy &mdash; Fast Engine, CLI &amp; Python API</h3>
-          <p>Compiled Rust solvers exposed directly to Python 3.9&ndash;3.14 (ABI3) and C/CLI (<code>deven_solve.exe</code>) with GIL release and KLU symbolic reuse for large batch automation.</p>
-          <div class="cta-row">
-            <a class="btn btn-blue" href="https://pypi.org/project/devenpy/">PyPI: devenpy</a>
-            <a class="btn btn-light" href="documents/DevEN_API_Reference_devenpy.pdf">API Reference (PDF)</a>
-            <a class="btn btn-outline" href="documents/DevEN_Technical_Reference_Manual.pdf">Formulas &amp; Methods</a>
-          </div>
-        </div>
+  <!-- ALWAYS-PINNED TOP BAR -->
+  <header class="topbar">
+    <div class="brand" onclick="openTab('overview')">
+      <img src="assets/DevEN.png" alt="DevEN" />
+      <div class="brand-text">
+        <span class="brand-name">DevEN</span>
+        <span class="brand-sub">Develop Electric Network</span>
       </div>
     </div>
+    <nav class="nav-tabs" aria-label="Primary sections">
+      <button class="nav-btn active" data-tab="overview">Overview</button>
+      <button class="nav-btn" data-tab="options">Options</button>
+      <button class="nav-btn" data-tab="studies">Studies</button>
+      <button class="nav-btn" data-tab="gis">GIS</button>
+      <button class="nav-btn" data-tab="sld">SLD</button>
+      <button class="nav-btn" data-tab="db">DB</button>
+      <button class="nav-btn" data-tab="about">About</button>
+    </nav>
   </header>
 
-  <main class="container">
-    <section>
-      <h2>Fast Python Install &amp; Quick Start</h2>
-      <div class="grid-2">
-        <div class="card">
-          <span class="badge badge-g">devenui &middot; Desktop Workstation</span>
-          <h3>Install &amp; Launch UI</h3>
-          <pre>pip install devenui
+  <main>
 
-# Launch desktop workstation
-devenui
-devenui "C:\cases\IEEE14.deven"
-devenui "case14.raw" --script run.dvs --auto-exit
-devenui --docs
-
-# Portable executable
-DevEN.exe "C:\cases\IEEE14.rawx"</pre>
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="slide-head">
+        <h1 class="slide-title c-overview">POWER SYSTEM<br />ANALYSIS<br />PLATFORM</h1>
+        <div class="slide-bar b-overview"></div>
+        <p class="slide-sub c-overview">DEVEN &middot; DEVENUI &amp; DEVENPY &middot; PURE RUST + KLU</p>
+        <div class="meta-strip">
+          <div><div class="meta-k">Capacity</div><div class="meta-v">Unlimited Buses</div></div>
+          <div><div class="meta-k">Platform</div><div class="meta-v">Windows x64</div></div>
+          <div><div class="meta-k">Python ABI3</div><div class="meta-v">3.9 &ndash; 3.14</div></div>
         </div>
-        <div class="card">
-          <span class="badge">devenpy &middot; Headless Engine &amp; API</span>
-          <h3>Install &amp; Run in Python</h3>
-          <pre>pip install devenpy
+      </div>
 
-python -c "
+      <div class="grid-2">
+        <div class="box">
+          <span class="tag">Desktop UI + All Engines</span>
+          <h3>devenui</h3>
+          <p>Complete workstation combining interactive SLD, geographic network map, UI-based database editor, result sheets, scripting console, and every calculation engine in one package.</p>
+          <pre>pip install devenui
+devenui "case.deven"
+devenui --docs</pre>
+          <div class="btn-row">
+            <a class="btn" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe">Installer (.exe)</a>
+            <a class="btn ghost" href="https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip">Portable (.zip)</a>
+            <a class="btn ghost" href="https://pypi.org/project/devenui/">PyPI</a>
+          </div>
+        </div>
+
+        <div class="box">
+          <span class="tag">Engine &middot; CLI &middot; Python API</span>
+          <h3>devenpy</h3>
+          <p>Compiled pure-Rust simulation core powered by SuiteSparse KLU and Rayon multi-threading. Built for high-speed batch automation, scripting, and CI pipelines with zero GUI overhead.</p>
+          <pre>pip install devenpy
 import devenpy
 c = devenpy.PyCase()
-c.load('IEEE14.sav')
-c.solve_load_flow(method='nr', tol=1e-5)
-print(c.kcl_report())
-c.save_deven('IEEE14_solved.deven')
-"
+c.load("IEEE14.sav")
+c.solve_load_flow(method="nr")</pre>
+          <div class="btn-row">
+            <a class="btn" href="https://pypi.org/project/devenpy/">PyPI: devenpy</a>
+            <a class="btn ghost" href="documents/DevEN_API_Reference_devenpy.pdf">API Manual</a>
+            <a class="btn ghost" href="documents/DevEN_Technical_Reference_Manual.pdf">Formulas PDF</a>
+          </div>
+        </div>
+      </div>
 
-# Or standalone CLI runner
-deven_solve.exe IEEE14.raw --study lfa --method nr</pre>
+      <div class="section-label">PDF Manuals</div>
+      <div class="doc-row">
+        <div class="doc-card">
+          <strong>Technical Reference</strong>
+          <span>Equations, matrices, data schemas &amp; study formulations.</span>
+          <a href="documents/DevEN_Technical_Reference_Manual.pdf">OPEN PDF &rarr;</a>
+        </div>
+        <div class="doc-card">
+          <strong>User Manual (devenui)</strong>
+          <span>Workstation layout, SLD, shortcuts, imports/exports &amp; CLI.</span>
+          <a href="documents/DevEN_User_Manual.pdf">OPEN PDF &rarr;</a>
+        </div>
+        <div class="doc-card">
+          <strong>API Reference (devenpy)</strong>
+          <span>Full PyCase methods, CLI flags &amp; Python workflows.</span>
+          <a href="documents/DevEN_API_Reference_devenpy.pdf">OPEN PDF &rarr;</a>
+        </div>
+        <div class="doc-card">
+          <strong>Conversion Guide</strong>
+          <span>Bidirectional .sav / .cnv / .raw / .rawx &harr; .pscx spec.</span>
+          <a href="documents/DevEN_Format_Conversion_Guide.pdf">OPEN PDF &rarr;</a>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Integrated Studies &amp; Numerical Methods</h2>
-      <table>
-        <thead>
-          <tr><th>Study</th><th>Code</th><th>Methods, Standards &amp; Capabilities</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Load Flow Analysis</td><td>LFA</td><td>Full Newton-Raphson (<code>nr</code>), Fast Decoupled (<code>fdxb</code>/<code>fdbx</code>), Dishonest/Shamanskii NR, Gauss-Seidel (<code>gs</code>), DC Load Flow (<code>dc</code>); Q-limits, remote V control, discrete LTC taps, switched shunts, FACTS/HVDC, KCL audit</td></tr>
-          <tr><td>Short Circuit Study</td><td>SCS</td><td>IEC 60909 &amp; ANSI/IEEE C37 sequence networks (Z<sub>1</sub>, Z<sub>2</sub>, Z<sub>0</sub> + mutual coupling); 3-Phase, SLG, LL, DLG faults; Ik&Prime;, i<sub>p</sub>, I<sub>b</sub>, I<sub>dc</sub>, I<sub>th</sub>, S<sub>k</sub>, breaker duty</td></tr>
-          <tr><td>3-Phase Unbalanced</td><td>3PH</td><td>True Current Injection Method (FCIM); 3-wire (a,b,c), 4-wire (a,b,c,n), and 5-wire (a,b,c,n,g) explicit neutral/earth modeling</td></tr>
-          <tr><td>Harmonic Analysis</td><td>HA</td><td>IEEE 519-2022; CIM, Iterative Norton (INC), Sherman-Morrison Z-bus rank-1, and parallel Rayon frequency scan; THD<sub>V</sub>, TDD<sub>I</sub>, parallel/series resonance detection</td></tr>
-          <tr><td>Arc Flash Hazard</td><td>AF</td><td>IEEE 1584-2018 (VCB/VCBB/HCB/VOA/HOA), NFPA 70E-2024, CSA Z462, and Ralph Lee high-voltage fallback (&gt;15 kV)</td></tr>
-          <tr><td>Contingency Screening</td><td>N-m</td><td>Multi-threaded N-1, N-2, N-3, and generalized N-m outages; multi-row element filters, cooperative Stop button, island policy, wide CSV &amp; result sheets</td></tr>
-          <tr><td>P-V &amp; Q-V Stability</td><td>PV / QV</td><td>Single-bus active/reactive sweeps, live interactive plots, Q-limit clamping, constant Q / PF / V-control / custom Q-P modes, documented <code>Q_margin</code> &amp; CPF turning-point checks</td></tr>
-          <tr><td>Hosting Capacity</td><td>HC</td><td>Bisection, Fixed-Step, and Dynamic Greedy Sequential allocation; N-0 + N-1 verification at each MW, thermal/voltage/SCS constraints, time budget</td></tr>
-          <tr><td>Dynamics / EMT (Opt.)</td><td>DYN / EMT</td><td>Isolated <code>deven_dy_solver.dll</code>: RMS (ITR + 2BE), 3-phase Dommel EMT (CDA, Bergeron lines, ZnO arresters, AVM), Hybrid RMS&ndash;EMT co-simulation</td></tr>
-        </tbody>
-      </table>
+    <!-- TAB 2: OPTIONS & CAPABILITIES -->
+    <section id="tab-options" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-options">OPTIONS &amp;<br />WORKSTATION<br />MODULES</h1>
+        <div class="slide-bar b-options"></div>
+        <p class="slide-sub c-options">SLD &middot; GIS &middot; CONVERSION &middot; EXCEL &middot; UI DATABASE</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="box-light">
+          <span class="tag">Visual Canvas</span>
+          <h3>SLD &amp; Schematics</h3>
+          <p>Interactive single-line diagrams with parent-matched Expand Bus, auto bend routing, live flows, heatmaps, multi-select move, and PDF/SVG/DXF/DWG exports.</p>
+          <a href="#" onclick="openTab('sld');return false;"><strong>Explore SLD &rarr;</strong></a>
+        </div>
+        <div class="box-light">
+          <span class="tag">Spatial View</span>
+          <h3>GIS Network Map</h3>
+          <p>Interactive geographic overlay displaying substations, buses, lines, generators, and loads with element filtering, layer controls, and camera fitting.</p>
+          <a href="#" onclick="openTab('gis');return false;"><strong>Explore GIS &rarr;</strong></a>
+        </div>
+        <div class="box-light">
+          <span class="tag">Data Editor</span>
+          <h3>UI-Based DB Editor</h3>
+          <p>Spreadsheet-style editing directly inside the UI with formula support, undo/redo, element property dialogs, and compressed SQLite <code>.deven</code> storage.</p>
+          <a href="#" onclick="openTab('db');return false;"><strong>Explore DB &rarr;</strong></a>
+        </div>
+        <div class="box-light">
+          <span class="tag">Standalone DLL</span>
+          <h3>Format Conversion</h3>
+          <p>Bidirectional conversion via <code>deven_convert.dll</code>: <code>.sav</code> / <code>.cnv</code> / <code>.raw</code> / <code>.rawx</code> &harr; <code>.pscx</code>. Zero third-party product libraries used.</p>
+          <a href="documents/DevEN_Format_Conversion_Guide.pdf"><strong>Conversion Guide &rarr;</strong></a>
+        </div>
+        <div class="box-light">
+          <span class="tag">Spreadsheets</span>
+          <h3>Excel &amp; Result Sheets</h3>
+          <p>Direct <code>.xlsx</code>, <code>.csv</code>, and <code>.json</code> import/export for network tables plus dedicated result sheets for LFA, SCS, Batch Contingency, and P-V / Q-V.</p>
+        </div>
+        <div class="box-light">
+          <span class="tag">Automation</span>
+          <h3>Scripts &amp; Replay</h3>
+          <p>Record and replay semantic <code>.dvs</code> / <code>.dvjson</code> scripts and <code>.idv</code> batch sequences without external dependencies. Supports CLI <code>--script</code> and <code>--auto-exit</code>.</p>
+        </div>
+        <div class="box-light">
+          <span class="tag">Extensibility</span>
+          <h3>Export DLL Plugins</h3>
+          <p>Load custom C, C++, or Rust export DLLs implementing <code>deven_export_sdk.h</code> for PDF, Word (<code>.doc</code>), Excel, CSV, TXT, PPTX, SVG, and HTML reports.</p>
+        </div>
+        <div class="box-light">
+          <span class="tag">Verification</span>
+          <h3>KCL &amp; Fault Reports</h3>
+          <p>Per-bus Kirchhoff balance report (<code>dP</code>, <code>dQ</code>, <code>dI</code>) naming exact bus number and name, plus structured SCS fault summary and live Stop button for long runs.</p>
+        </div>
+        <div class="box-light">
+          <span class="tag">Optional Module</span>
+          <h3>Local AI &amp; Dynamics</h3>
+          <p>Optional local ONNX assistant (<code>assets/ai/</code>) and hidden-by-default Dynamics/EMT suite toggled cleanly from <em>Settings &rarr; Dynamic...</em>.</p>
+        </div>
+      </div>
     </section>
 
-    <section>
-      <h2>Supported File Formats (Import &amp; Export)</h2>
-      <table>
-        <thead>
-          <tr><th>Extension</th><th>Import</th><th>Export</th><th>Description</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>.deven / .db</td><td>Yes</td><td>Yes</td><td>Native compressed SQLite project (network + SLD + settings + results + dynamic blocks)</td></tr>
-          <tr><td>.sav / .cnv</td><td>Yes</td><td>No</td><td>Binary saved cases (v32.1, v33&ndash;v35, v35.6+/v36 layouts)</td></tr>
-          <tr><td>.raw</td><td>Yes</td><td>Yes</td><td>Section-based ASCII network format (v32&ndash;v35)</td></tr>
-          <tr><td>.rawx</td><td>Yes</td><td>Yes</td><td>Canonical JSON network format (with lenient read sanitizer for malformed tabs/quotes)</td></tr>
-          <tr><td>.pscx</td><td>Yes</td><td>Yes*</td><td>XML schematic project (*bidirectional conversion via <code>deven_convert.dll</code>)</td></tr>
-          <tr><td>.dyr / .seq / .har / .iec</td><td>Yes</td><td>No</td><td>Dynamic parameters, sequence impedances, harmonic spectra, and fault data</td></tr>
-          <tr><td>.xlsx / .csv / .json</td><td>Yes</td><td>Yes</td><td>Spreadsheets, structured data exchange, and result sheet exports</td></tr>
-          <tr><td>.pdf / .svg / .dxf / .dwg</td><td>No</td><td>Yes</td><td>Vector &amp; CAD single-line diagram exports</td></tr>
-          <tr><td>.doc / .pptx / .html / .txt</td><td>No</td><td>Yes</td><td>Custom C/C++/Rust DLL export plugin formats</td></tr>
-          <tr><td>.dvs / .dvjson / .idv</td><td>Yes</td><td>Yes</td><td>Automation recording &amp; replay scripts</td></tr>
-        </tbody>
-      </table>
+    <!-- TAB 3: STUDIES (with left sidebar opening on LFA first) -->
+    <section id="tab-studies" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-studies">INTEGRATED<br />STUDY<br />ENGINES</h1>
+        <div class="slide-bar b-studies"></div>
+        <p class="slide-sub c-studies">SELECT A STUDY ON THE LEFT &middot; UNLIMITED BUSES</p>
+      </div>
+
+      <div class="studies-layout">
+        <aside class="study-nav" aria-label="Study list">
+          <div class="study-nav-hdr">Studies</div>
+          <button class="study-item active" data-study="lfa"><span>Load Flow</span><span class="code">LFA</span></button>
+          <button class="study-item" data-study="scs"><span>Short Circuit</span><span class="code">SCS</span></button>
+          <button class="study-item" data-study="3ph"><span>3-Phase Unbalanced</span><span class="code">3PH</span></button>
+          <button class="study-item" data-study="ha"><span>Harmonics</span><span class="code">HA</span></button>
+          <button class="study-item" data-study="af"><span>Arc Flash</span><span class="code">AF</span></button>
+          <button class="study-item" data-study="nm"><span>Contingency</span><span class="code">N-m</span></button>
+          <button class="study-item" data-study="pvqv"><span>P-V &amp; Q-V Stability</span><span class="code">PV/QV</span></button>
+          <button class="study-item" data-study="hc"><span>Hosting Capacity</span><span class="code">HC</span></button>
+          <button class="study-item" data-study="dyn"><span>Dynamics / EMT</span><span class="code">DYN</span></button>
+        </aside>
+
+        <article id="study-pane" class="study-detail"></article>
+      </div>
     </section>
 
-    <section>
-      <h2>Supported Network Elements &amp; Capacity</h2>
+    <!-- TAB 4: GIS -->
+    <section id="tab-gis" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-gis">GEOGRAPHIC<br />NETWORK<br />MAP</h1>
+        <div class="slide-bar b-gis"></div>
+        <p class="slide-sub c-gis">GIS LAYERS &middot; ELEMENT FILTERS &middot; SPATIAL INSPECTION</p>
+      </div>
+
       <div class="grid-2">
-        <div class="card">
-          <h3>Network Elements (14 Core Types)</h3>
-          <ul>
-            <li>Buses (PQ, PV, Slack, Isolated; base kV, shunt G/B, infeed S<sub>k</sub>/R/X)</li>
-            <li>AC Lines &amp; 2-Winding Transformers (complex tap <em>t = a&middot;e<sup>j&phi;</sup></em>, &pi;-model, Rate A/B/C)</li>
-            <li>3-Winding Transformers (pairwise R/X star equivalent) &amp; LTC Tap Changers</li>
-            <li>Generators (P/Q/V limits, remote voltage bus control, MVA base)</li>
-            <li>Loads with ZIP voltage-dependent models &amp; sequence components</li>
-            <li>Fixed Shunts (G/B, G<sub>0</sub>/B<sub>0</sub>) &amp; Switched Shunts (fixed/discrete/continuous)</li>
-            <li>2-Terminal HVDC, VSC-HVDC, Multi-Terminal DC systems</li>
-            <li>FACTS (SVC, STATCOM, Series, UPFC), Induction Machines, Zero-Seq Mutual Couplings</li>
-            <li>Area/Zone/Owner records, Switching Devices &amp; optional RMS/EMT Dynamic Blocks</li>
+        <div class="box">
+          <span class="tag">Interactive Map</span>
+          <h3>Spatial Visualization</h3>
+          <p>View power networks geographically alongside the SLD and Database inside dockable split-screen tabs. Pan, zoom, and fit camera directly to your active grid area.</p>
+          <ul class="clean-list">
+            <li>Overlay buses, lines, transformers, generators, and loads using coordinates stored in <code>.deven</code></li>
+            <li>Interactive selection synchronized with network inspection and dialogs</li>
+            <li>Dedicated GIS Map Settings dialog for layer visibility and display tuning</li>
           </ul>
         </div>
-        <div class="card">
-          <h3>Network Capacity &amp; Conversion</h3>
-          <p><strong>Unlimited buses</strong> &mdash; all study modules included (validated on 13,338+ bus, 25,704+ branch networks).</p>
-          <p style="margin-top: 12px;"><strong>Standalone Converter (<code>deven_convert.dll</code>):</strong> Bidirectional conversion across <code>.sav</code> / <code>.cnv</code> / <code>.raw</code> / <code>.rawx</code> &harr; <code>.pscx</code> built purely from format specs with zero third-party libraries. Also available at <a href="https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion">Conversion Repo</a>.</p>
+        <div class="box">
+          <span class="tag">Precision Filtering</span>
+          <h3>Element &amp; Layer Filters</h3>
+          <p>Keep large regional networks readable by filtering elements before inspecting violations or tracing corridors.</p>
+          <ul class="clean-list">
+            <li>Filter by element category: Bus, Line, Generator, Load</li>
+            <li>Filter by nominal voltage kV, Area, Zone, and Owner</li>
+            <li>Combine live study overlays with quick camera framing (<code>map.view(mode="fit")</code>)</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Documentation (PDF Manuals)</h2>
-      <div class="grid">
-        <div class="card">
-          <span class="badge">Flagship Reference</span>
-          <h3>Technical Reference Manual</h3>
-          <p>Study-by-study equations, element data schemas, Jacobian/Z-bus/Dommel formulations, and standards.</p>
-          <a href="documents/DevEN_Technical_Reference_Manual.pdf">Open PDF &rarr;</a>
+    <!-- TAB 5: SLD -->
+    <section id="tab-sld" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-sld">SINGLE-LINE<br />DIAGRAM<br />ENGINE</h1>
+        <div class="slide-bar b-sld"></div>
+        <p class="slide-sub c-sld">DRAW &middot; EXPAND BUS &middot; LIVE FLOWS &middot; CAD EXPORT</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="tag">Layout &amp; Editing</span>
+          <h3>Smart Drawing Rules</h3>
+          <ul class="clean-list">
+            <li><strong>Parent-Matched Expand Bus:</strong> Expanding from a vertical, horizontal, or circle bus keeps new buses oriented identically</li>
+            <li><strong>Preserve Existing Layout:</strong> Option enabled by default so previously placed buses and bends stay undisturbed</li>
+            <li><strong>Automatic Bend Routing:</strong> Orthogonal straight-line bends (or cross routing toggle in settings)</li>
+            <li><strong>Marquee Selection:</strong> Drag dotted selection box in <em>Touch / Crossing</em> or <em>Completely Inside</em> mode</li>
+            <li><strong>Multi-Select Move:</strong> Select multiple buses and non-bus elements via drag or Shift/Ctrl; move with cursor or arrow keys</li>
+            <li><strong>Global Sizing Modes:</strong> Strictly <em>Original (1:1 paper size)</em> or <em>Screen-Relative</em> across all symbols, fonts, and graphs</li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="badge badge-g">devenui</span>
-          <h3>User Manual</h3>
-          <p>Desktop workstation guide, SLD rules, shortcuts, imports/exports, plugins &amp; CLI flags.</p>
-          <a href="documents/DevEN_User_Manual.pdf">Open PDF &rarr;</a>
+        <div class="box">
+          <span class="tag">Exports &amp; Results</span>
+          <h3>Visualization &amp; Output</h3>
+          <ul class="clean-list">
+            <li>Live bus voltages, angles, branch MW/MVAr flows, loading %, and heatmaps</li>
+            <li>Right-click context menu includes Settings, edit properties, hide from SLD, or delete from DB</li>
+            <li>Optional RLC &pi;-line symbol mode and floating graph meters when Dynamics/EMT is enabled</li>
+            <li>Export cleanly to <code>.pdf</code>, <code>.svg</code>, <code>.dxf</code>, and <code>.dwg</code></li>
+            <li>Multiple independent SLD sheets saved directly inside the compressed <code>.deven</code> project</li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="badge">devenpy</span>
-          <h3>API Reference</h3>
-          <p>Complete categorized <code>PyCase</code> methods, <code>deven_solve.exe</code> CLI, and Python examples.</p>
-          <a href="documents/DevEN_API_Reference_devenpy.pdf">Open PDF &rarr;</a>
+      </div>
+
+      <div class="section-label">SLD Keyboard Shortcuts</div>
+      <table>
+        <thead><tr><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody>
+          <tr><td>Ctrl + E / Ctrl + Shift + E</td><td>Expand selected bus by 1 hop / 2 hops</td></tr>
+          <tr><td>Ctrl + V / Ctrl + H / Ctrl + C</td><td>Set selected bus orientation: Vertical / Horizontal / Circle</td></tr>
+          <tr><td>Arrow Keys</td><td>Nudge selected bus(es) and non-bus elements</td></tr>
+          <tr><td>Ctrl + S / Ctrl + Shift + S</td><td>Save / Save As compressed <code>.deven</code></td></tr>
+          <tr><td>Enter / Del / Shift + Del</td><td>Edit properties / Hide from SLD / Delete from DB</td></tr>
+          <tr><td>F1 / Ctrl + /</td><td>Open full Keyboard Shortcuts dialog</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- TAB 6: DB -->
+    <section id="tab-db" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-db">UI DATABASE &amp;<br />FILE<br />FORMATS</h1>
+        <div class="slide-bar b-db"></div>
+        <p class="slide-sub c-db">COMPRESSED SQLITE .DEVEN &middot; SPREADSHEET EDITOR &middot; 14 ELEMENTS</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="tag">Native Storage</span>
+          <h3>Compressed .deven Schema</h3>
+          <p>Clean normalized SQLite tables replace redundant JSON blobs &mdash; keeping large multi-SLD projects compact and saving fast.</p>
+          <ul class="clean-list">
+            <li>Backwards compatible with legacy uncompressed <code>.db</code> / <code>.deven</code> files</li>
+            <li>Saves network data, SLD geometry, study settings, result sheets, and optional dynamic blocks</li>
+            <li>Prompts to save changes before closing if unsaved edits exist</li>
+          </ul>
         </div>
-        <div class="card">
-          <span class="badge">deven_convert.dll</span>
-          <h3>Format Conversion Guide</h3>
-          <p>Element-by-element mapping, impedance equations, format versions, and C-ABI JSON spec.</p>
-          <a href="documents/DevEN_Format_Conversion_Guide.pdf">Open PDF &rarr;</a>
+        <div class="box">
+          <span class="tag">Spreadsheet UI</span>
+          <h3>Interactive Editing</h3>
+          <p>Edit any grid record directly in-place or via structured property dialogs with undo/redo support.</p>
+          <ul class="clean-list">
+            <li>Built-in formula engine for bulk scaling and editing</li>
+            <li>Result sheets in View: LFA, SCS, Batch Contingency (wide CSV layout), and P-V / Q-V</li>
+            <li>One-click Excel (<code>.xlsx</code>) and CSV import/export plus Clear Results</li>
+          </ul>
         </div>
+      </div>
+
+      <div class="section-label">Supported Import &amp; Export Formats</div>
+      <table>
+        <thead><tr><th>Extension</th><th>Import</th><th>Export</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>.deven / .db</td><td>Yes</td><td>Yes</td><td>Native compressed SQLite project (and legacy SQLite compatibility)</td></tr>
+          <tr><td>.sav / .cnv</td><td>Yes</td><td>No</td><td>Binary saved cases (v32.1, v33&ndash;v35, v35.6+/v36)</td></tr>
+          <tr><td>.raw</td><td>Yes</td><td>Yes</td><td>Section-based ASCII network format (v32&ndash;v35)</td></tr>
+          <tr><td>.rawx</td><td>Yes</td><td>Yes</td><td>Canonical JSON network format (with lenient read sanitizer)</td></tr>
+          <tr><td>.pscx</td><td>Yes</td><td>Yes*</td><td>XML schematic format (*bidirectional via <code>deven_convert.dll</code>)</td></tr>
+          <tr><td>.dyr / .seq / .har / .iec</td><td>Yes</td><td>No</td><td>Dynamic parameters, sequence data, harmonic spectra, fault data</td></tr>
+          <tr><td>.xlsx / .csv / .json</td><td>Yes</td><td>Yes</td><td>Spreadsheet data exchange and study result sheets</td></tr>
+          <tr><td>.pdf / .svg / .dxf / .dwg</td><td>No</td><td>Yes</td><td>Vector &amp; CAD single-line diagram exports</td></tr>
+          <tr><td>.doc / .pptx / .html / .txt</td><td>No</td><td>Yes</td><td>Custom DLL export plugin report formats</td></tr>
+          <tr><td>.dvs / .dvjson / .idv</td><td>Yes</td><td>Yes</td><td>Automation recording and batch replay scripts</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">Core Network Elements (14 Types)</div>
+      <div class="box-light">
+        <p style="margin:0;">
+          <strong>Buses</strong> (PQ, PV, Slack, Isolated) &middot;
+          <strong>AC Lines &amp; 2W Transformers</strong> (complex tap, &pi;-model) &middot;
+          <strong>3W Transformers</strong> (star equivalent) &middot;
+          <strong>LTC Tap Changers</strong> &middot;
+          <strong>Generators</strong> (P/Q/V limits, remote bus) &middot;
+          <strong>Loads &amp; ZIP Models</strong> &middot;
+          <strong>Fixed Shunts</strong> (G/B, G<sub>0</sub>/B<sub>0</sub>) &middot;
+          <strong>Switched Shunts</strong> &middot;
+          <strong>2-Terminal HVDC</strong> &middot;
+          <strong>VSC-HVDC</strong> &middot;
+          <strong>Multi-Terminal DC</strong> &middot;
+          <strong>FACTS</strong> (SVC, STATCOM, Series, UPFC) &middot;
+          <strong>Induction Machines</strong> &middot;
+          <strong>Zero-Seq Mutual Couplings</strong> (plus Area, Zone, Owner, Switching Devices &amp; optional RMS/EMT Dynamic Blocks).
+        </p>
       </div>
     </section>
 
-    <section>
-      <h2>Requirements &amp; Digital Signature Notice</h2>
-      <div class="card">
-        <ul>
-          <li><strong>OS:</strong> Windows 10 / 11 (x64)</li>
-          <li><strong>Runtime:</strong> Microsoft Visual C++ 2015&ndash;2022 Redistributable (x64)</li>
-          <li><strong>Optional:</strong> Python 3.9&ndash;3.14 (x64) for <code>pip install devenui</code>, <code>pip install devenpy</code>, <code>DevEN.py</code>, or <code>.pyd</code> imports</li>
-        </ul>
-        <div class="note">
-          <strong>Certificate Note:</strong> All DevEN 1.0.0 binaries and <code>DevEN_Setup_1.0.0.exe</code> are Authenticode-signed with a <strong>self-signed</strong> SHA-256 certificate (DigiCert RFC 3161 timestamped). On a new PC or corporate laptop, Windows SmartScreen may show an Unknown Publisher prompt until IT imports <code>DevEN_CodeSign_Public.cer</code> (via <code>Install_DevEN_Certificate.ps1</code>) or allowlists the folder.
+    <!-- TAB 7: ABOUT -->
+    <section id="tab-about" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-about">ABOUT<br />DEVEN &amp;<br />TEAM</h1>
+        <div class="slide-bar b-about"></div>
+        <p class="slide-sub c-about">DEVARAJ E &middot; BENGALURU, INDIA &middot; DEVEN</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="box">
+          <span class="tag">Creator &amp; Team</span>
+          <h3>Devaraj E &amp; Team</h3>
+          <p><strong>DevEN</strong> (Develop Electric Network) is designed and engineered by <strong>Devaraj E</strong> and team from <strong>Bengaluru (Bangalore), India</strong>.</p>
+          <p>Built from scratch as an independent, pure-Rust power system analysis platform combining high-speed sparse numerical solvers (SuiteSparse KLU), a crisp desktop workstation (<strong>devenui</strong>), and a fast Python/CLI calculation engine (<strong>devenpy</strong>).</p>
+          <p>No third-party product source code, SDKs, or proprietary libraries are embedded inside DevEN.</p>
+        </div>
+
+        <div class="box">
+          <span class="tag">Links &amp; Contact</span>
+          <h3>Connect</h3>
+          <table style="margin-top: 8px; border-width: 1px;">
+            <tbody>
+              <tr><td>Email</td><td><a href="mailto:devarajedeva2002@gmail.com">devarajedeva2002@gmail.com</a></td></tr>
+              <tr><td>GitHub</td><td><a href="https://github.com/DevEN-PS/DevEN">github.com/DevEN-PS/DevEN</a></td></tr>
+              <tr><td>Conversion</td><td><a href="https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion">Conversion Repository</a></td></tr>
+              <tr><td>PyPI (UI)</td><td><a href="https://pypi.org/project/devenui/">pypi.org/project/devenui</a></td></tr>
+              <tr><td>PyPI (API)</td><td><a href="https://pypi.org/project/devenpy/">pypi.org/project/devenpy</a></td></tr>
+              <tr><td>Location</td><td>Bengaluru, Karnataka, India</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
+
+      <div class="section-label">License &amp; Requirements</div>
+      <div class="box-light">
+        <p style="margin-bottom:8px;"><strong>Requirements:</strong> Windows 10 / 11 (x64) &middot; Microsoft Visual C++ 2015&ndash;2022 Redistributable (x64) &middot; Optional Python 3.9&ndash;3.14 (x64) for <code>pip install devenui</code> / <code>pip install devenpy</code> / <code>DevEN.py</code>.</p>
+        <p style="margin:0;"><strong>License:</strong> Non-Commercial, Standalone-Use-Only. Personal, educational, academic, and non-commercial research use is permitted as a standalone tool. Commercial use or embedding DevEN binaries inside other software requires prior written permission from DevEN.</p>
+      </div>
     </section>
+
   </main>
 
-  <footer>
-    <div class="container foot-flex">
-      <div>Copyright &copy; 2026 DevEN Systems &middot; Non-Commercial Standalone Use Only</div>
-      <div>
-        <a href="https://github.com/DevEN-PS/DevEN">GitHub</a> &nbsp;&middot;&nbsp;
-        <a href="https://pypi.org/project/devenui/1.0.0/">PyPI: devenui</a> &nbsp;&middot;&nbsp;
-        <a href="https://pypi.org/project/devenpy/">PyPI: devenpy</a> &nbsp;&middot;&nbsp;
-        <a href="mailto:devarajedeva2002@gmail.com">devarajedeva2002@gmail.com</a>
-      </div>
+  <!-- ALWAYS-PINNED BOTTOM BAR -->
+  <footer class="bottombar">
+    <div>&copy; 2026 DevEN &middot; Bengaluru, India</div>
+    <div class="bottom-links">
+      <a href="https://github.com/DevEN-PS/DevEN">GitHub</a>
+      <a href="https://pypi.org/project/devenui/">PyPI: devenui</a>
+      <a href="https://pypi.org/project/devenpy/">PyPI: devenpy</a>
+      <a href="mailto:devarajedeva2002@gmail.com">Mail</a>
     </div>
   </footer>
+
+  <script>
+    const STUDIES = {
+      lfa: {
+        code: "LFA",
+        title: "Load Flow Analysis",
+        summary: "Steady-state AC and linear DC power flow engine engineered for fast convergence across small feeders and large interconnected networks with unlimited buses.",
+        methods: [
+          "Full Newton-Raphson (nr) with SuiteSparse KLU factorization",
+          "Fast Decoupled Load Flow (fdxb / fdbx)",
+          "Dishonest / Shamanskii Constant-Jacobian NR",
+          "Gauss-Seidel (gs) & Linear DC Load Flow (dc)",
+        ],
+        eq: "P_calc,i = Sum_j |Vi||Vj|(Gij cos(t_ij) + Bij sin(t_ij))\nQ_calc,i = Sum_j |Vi||Vj|(Gij sin(t_ij) - Bij cos(t_ij))\n[ J1  J2 ] [ dTheta   ] = [ dP ]\n[ J3  J4 ] [ dV / |V| ]   [ dQ ]",
+        details: [
+          "Generator Q-limit PV <-> PQ switching and remote bus voltage regulation clamping",
+          "Discrete LTC tap changers, switched shunts, HVDC / VSC-HVDC / FACTS coupling",
+          "Per-bus Kirchhoff balance check printed as [kcl mismatch @ name-number: dP, dQ, dI]",
+        ],
+      },
+      scs: {
+        code: "SCS",
+        title: "Short Circuit Study",
+        summary: "Multi-sequence fault engine building sparse positive-, negative-, and zero-sequence networks (Z1, Z2, Z0) including parallel mutual couplings.",
+        methods: [
+          "IEC 60909 & ANSI/IEEE C37 / IEEE 3002.2 standards",
+          "3-Phase, Single Line-to-Ground (SLG), Line-to-Line (LL), Double Line-to-Ground (DLG)",
+          "Single-bus fault, multi-bus scan, and breaker duty evaluation",
+        ],
+        eq: "3-Phase:  I1 = c * Vn / (Z1 + Zf)\nSLG:      I1 = I2 = I0 = c * Vn / (Z1 + Z2 + Z0 + 3*Zf)\nPeak:     ip = kappa * sqrt(2) * Ik''   |   kappa = 1.02 + 0.98 * exp(-3*R/X)",
+        details: [
+          "Sparse KLU diagonal Thevenin impedance extraction",
+          "Reports Ik'', ip, Ib, Idc, Ith, Sk (MVA), X/R ratio, and generator/branch contributions",
+          "Dedicated SCS Fault Summary report and spreadsheet result sheet export",
+        ],
+      },
+      "3ph": {
+        code: "3PH",
+        title: "3-Phase Unbalanced Flow",
+        summary: "Phase-domain Current Injection Method (FCIM) designed for unbalanced distribution feeders and explicit neutral/ground return systems.",
+        methods: [
+          "3-Wire (a, b, c) with Kron-reduced neutral",
+          "4-Wire (a, b, c, n) with explicit neutral shift Vn and current In",
+          "5-Wire (a, b, c, n, g) with explicit multi-grounded earth path",
+        ],
+        eq: "[ Y_abc(n,g) ] * [ V_abc(n,g) ] = [ I_inj,abc(n,g) ]\nI_L = (S_L / (V_p - V_n))*   (+I_L into phase p, -I_L into neutral n)\nP_loss,k = |I_k|^2 * R_self,k",
+        details: [
+          "Strict slack row/column decoupling with exact post-solve slack power",
+          "Complex branch terminal powers reported separately for both ends",
+          "Supports unbalanced sequence and phase load definitions",
+        ],
+      },
+      ha: {
+        code: "HA",
+        title: "Harmonic Analysis & Resonance Scan",
+        summary: "Harmonic power flow, impedance frequency scanning, distortion metrics, and filter library analysis aligned with IEEE 519-2022.",
+        methods: [
+          "Decoupled Current Injection Method (CIM) with symbolic sparsity reuse",
+          "Iterative Norton Compensation (INC) for voltage-dependent loads",
+          "Sherman-Morrison Rank-1 Z-bus solver",
+          "Rayon parallel multi-threaded continuous frequency scan",
+        ],
+        eq: "Y(h) * V(h) = I_src(h)      (X_L(h) = h*X_L1,  X_C(h) = X_C1 / h)\nTHD_V = sqrt(Sum_{h>=2} |V_h|^2) / |V1| * 100%\nTDD_I = sqrt(Sum_{h>=2} |I_h|^2) / I_L * 100%",
+        details: [
+          "Automatic detection of parallel resonance peaks and series resonance dips in |Z_kk(h)|",
+          "Editable harmonic source spectra and passive filter libraries",
+          "Per-bus and per-branch distortion reporting across orders",
+        ],
+      },
+      af: {
+        code: "AF",
+        title: "Arc Flash Hazard Analysis",
+        summary: "Evaluates arcing current, incident energy, arc flash boundary, and PPE category screening across low-, medium-, and high-voltage buses.",
+        methods: [
+          "IEEE 1584-2018 (VCB, VCBB, HCB, VOA, HOA electrode geometries)",
+          "NFPA 70E-2024 & CSA Z462 category assessment",
+          "Ralph Lee theoretical fallback for high-voltage buses (> 15 kV)",
+        ],
+        eq: "E_inc [cal/cm^2] = f(I_arc, t_arc, V_oc, G_gap, D, electrode_cfg)\nArc Flash Boundary (AFB): distance D where E_inc = 1.2 cal/cm^2\nRalph Lee (HV): E_max = 5.12e5 * V_kV * I_bf,kA * (t_arc / D_mm^2)",
+        details: [
+          "Single-bus analysis and full-network arc flash screening scan",
+          "Configurable working distance, gap spacing, and clearing time inputs",
+          "Structured incident energy & boundary summary tables",
+        ],
+      },
+      nm: {
+        code: "N-m",
+        title: "Generalized Contingency Screening",
+        summary: "High-speed parallel outage screening for N-1, N-2, N-3, and arbitrary order N-m contingencies with multi-row element filtering and live Stop control.",
+        methods: [
+          "Automatic C(N, m) outage combinations or custom user-defined groups",
+          "Rayon multi-threaded execution across CPU cores",
+          "Cooperative Stop toggle button to halt long batch runs safely",
+        ],
+        eq: "Combinations: C(N, m) = N! / (m! * (N - m)!)\nViolations:   |Vi| < V_min  OR  |Vi| > V_max  OR  |S_ij| / Rate_k > 100%",
+        details: [
+          "Popup element selector with 1-row (shunt/bus), 2-row (series), and 3-row (3W xfmr) filters by kV, Area, Zone, and Owner",
+          "Wide CSV and Batch CA Result Sheet format (fixed element columns + 5 output columns per case)",
+          "Optional terminal print checkbox to avoid UI slowdown during huge batch runs",
+        ],
+      },
+      pvqv: {
+        code: "PV/QV",
+        title: "P-V & Q-V Voltage Stability",
+        summary: "Single-bus active and reactive power stability sweeps with live interactive plotting, explicit sign conventions, and Q-limit tracking.",
+        methods: [
+          "P-V modes: Constant Q, Constant PF (lead/lag), Voltage Control, Custom Q-P profile",
+          "P-V targets: Generator P, Load P, or Source-to-Sink transfer with balancing strategies",
+          "Q-V fictitious reactive probe sweep from Q_min to Q_max in configurable steps",
+        ],
+        eq: "N_pts = floor((X_max - X_min) / dX) + 1\nQ-V Sign:  +Q = capacitive INJECTION  |  -Q = inductive ABSORPTION\nQ_margin = -Q_min_converged  (positive = inductive reserve)",
+        details: [
+          "Live curve drawing during sweep with cursor X/Y readout, drag, edit, and print",
+          "Reports nose / minimum points only when rigorously bracketed (CPF / turning-point check)",
+          "Saves results directly inside .deven sheet and exports CSV / Excel",
+        ],
+      },
+      hc: {
+        code: "HC",
+        title: "Hosting Capacity Analysis",
+        summary: "Finds maximum feasible generation or load MW at candidate buses using N-0 and N-1 security verification at every tested step.",
+        methods: [
+          "Bisection method for fast binary convergence",
+          "Fixed-step sweep and Dynamic Greedy Sequential multi-bus allocation",
+          "Thermal, bus voltage, multi-hop corridor, and optional SCS constraints",
+        ],
+        eq: "P_mid = 0.5 * (P_lo + P_hi)\nTest N-0(P_mid); if feasible, test N-1(P_mid)\nif feasible(N-0 AND N-1): P_lo = P_mid  else: P_hi = P_mid",
+        details: [
+          "Stops immediately on N-0 or N-1 failure at the same MW to eliminate wasted solves",
+          "Global time budget (max_total_time_sec) and full iteration audit log",
+          "Optional output-bar reporting checkbox and detailed failure-cause summary",
+        ],
+      },
+      dyn: {
+        code: "DYN",
+        title: "Dynamics (RMS), EMT & Hybrid",
+        summary: "Optional isolated dynamic engine (deven_dy_solver.dll), hidden by default inside devenui until enabled via Settings -> Dynamic....",
+        methods: [
+          "RMS Phasor: Implicit Trapezoidal Rule (ITR) + 2 Backward-Euler damping steps",
+          "3-Phase EMT: Dommel Trapezoidal companion circuits + CDA (2 x dt/2 Backward-Euler)",
+          "Hybrid RMS-EMT: Coupled boundary bus (5 ms RMS <-> 50 us EMT via single-cycle DFT)",
+        ],
+        eq: "Inductor:   i(t) = (dt / 2L)*v(t) + I_hist\nCapacitor:  i(t) = (2C / dt)*v(t) + I_hist\nHybrid S:   S_emt = 1.5 * V_pk * conj(I1_pk)",
+        details: [
+          "Zero heap allocations inside the inner time-step loop with KLU reuse on events",
+          "Supports synchronous machines, exciters/AVR, governors, PSS, IBRs, motors, Bergeron lines, ZnO arresters, and AVM converters",
+          "Live floating graph meters linked to bus/branch/probe elements",
+        ],
+      },
+    };
+
+    function renderStudy(key) {
+      const s = STUDIES[key];
+      if (!s) return;
+      document.querySelectorAll(".study-item").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.study === key);
+      });
+      const methodsHtml = s.methods.map(m => `<li>${m}</li>`).join("");
+      const detailsHtml = s.details.map(d => `<li>${d}</li>`).join("");
+      document.getElementById("study-pane").innerHTML = `
+        <span class="tag">${s.code} &middot; Study Module</span>
+        <h3>${s.title}</h3>
+        <p style="color:#4b4f56;margin:4px 0 14px;font-size:0.95rem;line-height:1.58;">${s.summary}</p>
+        <div class="section-label" style="margin-top:16px;">Core Formulation</div>
+        <div class="eq-block">${s.eq}</div>
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <div class="section-label" style="margin-top:0;">Methods &amp; Standards</div>
+            <ul class="clean-list">${methodsHtml}</ul>
+          </div>
+          <div>
+            <div class="section-label" style="margin-top:0;">Key Capabilities</div>
+            <ul class="clean-list">${detailsHtml}</ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function openTab(tabId) {
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === "tab-" + tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      try { history.replaceState(null, "", "#" + tabId); } catch (_) {}
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    });
+    document.querySelectorAll(".study-item").forEach(btn => {
+      btn.addEventListener("click", () => renderStudy(btn.dataset.study));
+    });
+
+    // Initialize Studies pane with LFA first
+    renderStudy("lfa");
+    const initHash = location.hash.replace("#", "");
+    if (initHash && document.getElementById("tab-" + initHash)) {
+      openTab(initHash);
+    }
+  </script>
 </body>
 </html>
