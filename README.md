@@ -17,6 +17,8 @@
 
 [**Live Website**](https://deven-ps.github.io/DevEN/) · [**DevEN UI User Manual**](https://deven-ps.github.io/DevEN/documents/DevEN%20UI%20User%20Manual.html) · [**Download Installer (.exe)**](https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe) · [**Portable (.zip)**](https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip) · [**Releases**](https://github.com/DevEN-PS/DevEN/releases/tag/v1.0.0) · [**Conversion Repo**](https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion)
 
+*Free for academic, personal, and non-commercial research use ([LICENSE](LICENSE)). **For commercial use, contact [devarajedeva2002@gmail.com](mailto:devarajedeva2002@gmail.com).***
+
 </div>
 
 ---
@@ -272,7 +274,7 @@ Yes. DevEN AI (`Ctrl+Shift+A`) runs with an optional local offline ONNX runtime 
 Yes. Standalone `deven_convert.dll` converts `.sav`, `.cnv`, `.raw`, `.rawx`, and `.pscx` directly from format specifications without any third-party product libraries.
 
 **Is DevEN free for students, academics, and researchers?**
-Yes. DevEN is released under a **Non-Commercial, Standalone-Use-Only License** allowing personal, educational, academic, and non-commercial research use. See [LICENSE](LICENSE) for full terms.
+Yes. DevEN is released under a **Non-Commercial, Standalone-Use-Only License** allowing personal, educational, academic, and non-commercial research use. **For commercial use, contact [devarajedeva2002@gmail.com](mailto:devarajedeva2002@gmail.com).** See [LICENSE](LICENSE) for full terms.
 
 ---
 
@@ -281,6 +283,6 @@ Yes. DevEN is released under a **Non-Commercial, Standalone-Use-Only License** a
 - **OS:** Windows 10 / 11 (x64)
 - **Optional:** Python 3.9–3.14 (x64) for `pip install devenui`, `pip install devenpy`, `DevEN.py`, or `.pyd` imports
 - **Digital Signatures:** Binaries are Authenticode-signed with a **self-signed** SHA-256 certificate. On external or corporate PCs, run `Install_DevEN_Certificate.ps1` (public `.cer` only) or ask IT to allowlist the installation folder.
-- **License:** **Non-Commercial, Standalone-Use-Only License.** Personal, educational, academic, and non-commercial research use is permitted as a standalone tool only. Commercial use and embedding, bundling, linking, or integrating DevEN binaries inside other software are prohibited without prior written permission. See [LICENSE](LICENSE).
+- **License:** **Non-Commercial, Standalone-Use-Only License.** Personal, educational, academic, and non-commercial research use is permitted as a standalone tool only. Commercial use and embedding, bundling, linking, or integrating DevEN binaries inside other software are prohibited without prior written permission. **For commercial use, contact [devarajedeva2002@gmail.com](mailto:devarajedeva2002@gmail.com).** See [LICENSE](LICENSE).
 
 **Contact:** [devarajedeva2002@gmail.com](mailto:devarajedeva2002@gmail.com) · **Website:** [https://deven-ps.github.io/DevEN/](https://deven-ps.github.io/DevEN/) · **GitHub:** [DevEN-PS/DevEN](https://github.com/DevEN-PS/DevEN)
