@@ -32,8 +32,7 @@ Documentation (documents\)
 Capacity & System Requirements
 ------------------------------
 - Unlimited buses across all study modules
-- Windows 10 / 11 (x64) — no separate Visual C++ Redistributable needed
-  (vcruntime140.dll and vcruntime140_1.dll are bundled directly beside DevEN.exe)
+- Windows 10 / 11 (x64)
 - Optional: Python 3.9-3.14 (x64) for pip install / DevEN.py / .pyd imports
 
 Digital Certificate Note
