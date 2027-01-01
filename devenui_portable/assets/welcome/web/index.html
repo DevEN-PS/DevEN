@@ -3,7 +3,40 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DevEN — Develop Electric Network</title>
+  <title>DevEN — Develop Electric Network | Power System Analysis, GIS Maps, SLD, Auto-Draw &amp; India's First Pure-Rust Python API</title>
+  <meta name="description" content="DevEN (Develop Electric Network) is a pure-Rust power system analysis platform featuring devenui desktop workstation and devenpy — India's first pure-Rust power system study Python API. Includes Load Flow & convergence diagnostics, Short Circuit (IEC 60909/ANSI C37), 3-Phase Unbalanced, Harmonics (IEEE 519), Arc Flash (IEEE 1584), N-m Contingency, P-V/Q-V Stability, Hosting Capacity, Dynamics/EMT, interactive GIS Maps, Bus & Substation SLD with Auto-Draw, 32-sheet DB editor, offline DevEN AI, and .sav/.raw/.rawx/.pscx conversion." />
+  <meta name="keywords" content="DevEN, Develop Electric Network, devenui, devenpy, India's first power system Python API, power system analysis software, pure Rust power flow, load flow convergence, SuiteSparse KLU, KCL mismatch, short circuit IEC 60909 ANSI C37, 3-phase unbalanced power flow, harmonic analysis IEEE 519, arc flash IEEE 1584 NFPA 70E, contingency screening N-1 N-m, PV QV voltage stability CPF, hosting capacity, dynamics EMT, single-line diagram SLD, substation SLD, auto-draw SLD, GIS power grid map, KMZ SVG PDF map export, power system database editor, DevEN AI offline assistant, format conversion raw rawx sav pscx" />
+  <meta name="author" content="DevEN Systems — Bengaluru, India" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://deven-ps.github.io/DevEN/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DevEN — Develop Electric Network | Power System Analysis Platform" />
+  <meta property="og:description" content="Pure-Rust power system workstation (devenui) and India's first pure-Rust power system Python API (devenpy). Load Flow, Short Circuit, 3PH, Harmonics, Arc Flash, N-m, P-V/Q-V, Hosting Capacity, GIS Maps, Auto-Draw SLD, 32-sheet DB & DevEN AI." />
+  <meta property="og:url" content="https://deven-ps.github.io/DevEN/" />
+  <meta property="og:image" content="https://deven-ps.github.io/DevEN/assets/DevEN.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="DevEN — Develop Electric Network" />
+  <meta name="twitter:description" content="Pure-Rust power system analysis (devenui & devenpy): GIS Maps, Bus & Substation SLD, Auto-Draw, 32-sheet DB, Convergence diagnostics, 9+ studies & offline DevEN AI." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DevEN (Develop Electric Network)",
+    "alternateName": ["devenui", "devenpy"],
+    "applicationCategory": "EngineeringApplication",
+    "operatingSystem": "Windows 10/11 x64",
+    "url": "https://deven-ps.github.io/DevEN/",
+    "downloadUrl": "https://github.com/DevEN-PS/DevEN/releases/tag/v1.0.0",
+    "softwareVersion": "1.0.0",
+    "author": {
+      "@type": "Organization",
+      "name": "DevEN Systems",
+      "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" }
+    },
+    "description": "Pure-Rust power system analysis platform featuring devenui desktop workstation and devenpy (India's first pure-Rust power system Python API): Load Flow convergence, Short Circuit, 3-Phase, Harmonics, Arc Flash, Contingency N-m, P-V/Q-V Stability, Hosting Capacity, optional Dynamics/EMT, interactive GIS Maps, Bus & Substation SLD with Auto-Draw, 32-sheet DB editor, offline DevEN AI, and bidirectional format conversion.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
   <link rel="icon" type="image/x-icon" href="assets/DevEN.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,6 +67,7 @@
       color: var(--ink);
       font-family: var(--font-body);
       min-height: 100%;
+      scroll-behavior: smooth;
     }
 
     /* Subtle engineering graph-paper grid matching reference template */
@@ -100,6 +134,7 @@
     }
 
     .nav-tabs {
+      position: relative;
       display: flex;
       align-items: center;
       gap: 4px;
@@ -109,6 +144,7 @@
     .nav-tabs::-webkit-scrollbar { display: none; }
 
     .nav-btn {
+      position: relative;
       appearance: none;
       border: none;
       background: transparent;
@@ -121,7 +157,7 @@
       padding: 8px 13px;
       cursor: pointer;
       border-bottom: 2px solid transparent;
-      transition: color 0.15s, border-color 0.15s;
+      transition: color 0.18s ease, border-color 0.18s ease;
       white-space: nowrap;
     }
     .nav-btn:hover { color: var(--ink); }
@@ -130,20 +166,40 @@
       font-weight: 600;
       border-bottom-color: var(--ink);
     }
+    .nav-tabs.has-underline .nav-btn.active {
+      border-bottom-color: transparent;
+    }
+    .nav-underline {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 2.5px;
+      width: 0;
+      background: var(--ink);
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+      will-change: transform, width;
+    }
 
     /* MAIN PAGE CONTAINER */
     main {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 44px 28px 36px;
+      padding: 44px 28px 64px;
     }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fadeIn 0.18s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .tab-panel {
+      display: block;
+      padding-top: 56px;
+      margin-top: 68px;
+      border-top: 1.5px solid var(--line);
+      scroll-margin-top: calc(var(--top-h) + 20px);
+    }
+    .tab-panel:first-child {
+      padding-top: 0;
+      margin-top: 0;
+      border-top: none;
     }
 
     /* EDITORIAL HERO HEADING (matching uploaded template image) */
@@ -859,7 +915,7 @@ c.solve_load_flow(method="nr")</pre>
 
       <div class="section-label">License &amp; Requirements</div>
       <div class="box-light">
-        <p style="margin-bottom:8px;"><strong>Requirements:</strong> Windows 10 / 11 (x64) &middot; Microsoft Visual C++ 2015&ndash;2022 Redistributable (x64) &middot; Optional Python 3.9&ndash;3.14 (x64) for <code>pip install devenui</code> / <code>pip install devenpy</code> / <code>DevEN.py</code>.</p>
+        <p style="margin-bottom:8px;"><strong>Requirements:</strong> Windows 10 / 11 (x64) &middot; No separate Visual C++ Redistributable install required (runtime DLLs bundled) &middot; Optional Python 3.9&ndash;3.14 (x64) for <code>pip install devenui</code> / <code>pip install devenpy</code> / <code>DevEN.py</code>.</p>
         <p style="margin:0;"><strong>License:</strong> Non-Commercial, Standalone-Use-Only. Personal, educational, academic, and non-commercial research use is permitted as a standalone tool. Commercial use or embedding DevEN binaries inside other software requires prior written permission from DevEN.</p>
       </div>
     </section>
@@ -1054,30 +1110,148 @@ c.solve_load_flow(method="nr")</pre>
       `;
     }
 
-    function openTab(tabId) {
-      document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
+    const TAB_ACCENTS = {
+      overview: "#046c4e",
+      options: "#1e40af",
+      studies: "#9a3412",
+      gis: "#0f766e",
+      sld: "#4338ca",
+      db: "#9f1239",
+      about: "#111214",
+    };
+
+    const navTabsEl = document.querySelector(".nav-tabs");
+    const navBtns = Array.from(document.querySelectorAll(".nav-btn"));
+    const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+    let underlineEl = null;
+    let currentTabId = "overview";
+    let clickLockUntil = 0;
+    let scrollRaf = null;
+
+    if (navTabsEl) {
+      underlineEl = document.createElement("span");
+      underlineEl.className = "nav-underline";
+      underlineEl.setAttribute("aria-hidden", "true");
+      navTabsEl.appendChild(underlineEl);
+      navTabsEl.classList.add("has-underline");
+    }
+
+    function moveUnderline(btn, tabId, instant) {
+      if (!underlineEl || !btn || !navTabsEl) return;
+      if (instant) underlineEl.style.transition = "none";
+      const left = btn.offsetLeft;
+      const width = btn.offsetWidth;
+      underlineEl.style.width = width + "px";
+      underlineEl.style.transform = `translateX(${left}px)`;
+      underlineEl.style.backgroundColor = TAB_ACCENTS[tabId] || "#0f1012";
+      if (instant) {
+        void underlineEl.offsetWidth;
+        underlineEl.style.transition = "";
+      }
+    }
+
+    function setActiveTabUI(tabId, instant, updateHash) {
+      if (!tabId) return;
+      const changed = tabId !== currentTabId;
+      currentTabId = tabId;
+      let activeBtn = null;
+      navBtns.forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", isActive);
+        if (isActive) activeBtn = btn;
       });
-      document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.classList.toggle("active", panel.id === "tab-" + tabId);
-      });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (activeBtn) {
+        moveUnderline(activeBtn, tabId, instant);
+        if (changed && navTabsEl.scrollWidth > navTabsEl.clientWidth) {
+          activeBtn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        }
+      }
+      if (changed && updateHash) {
+        try { history.replaceState(null, "", "#" + tabId); } catch (_) {}
+      }
+    }
+
+    function getActiveTabFromScroll() {
+      const headerH = (document.querySelector(".topbar")?.offsetHeight || 64);
+      const triggerY = window.scrollY + headerH + Math.min(180, window.innerHeight * 0.25);
+      // If scrolled to the very bottom, always highlight the final section (About)
+      const docBottom = document.documentElement.scrollHeight - window.innerHeight;
+      if (docBottom > 0 && window.scrollY >= docBottom - 8 && tabPanels.length) {
+        return tabPanels[tabPanels.length - 1].id.replace(/^tab-/, "");
+      }
+      let activeId = tabPanels[0]?.id.replace(/^tab-/, "") || "overview";
+      for (const panel of tabPanels) {
+        const top = panel.offsetTop;
+        if (top <= triggerY) {
+          activeId = panel.id.replace(/^tab-/, "");
+        } else {
+          break;
+        }
+      }
+      return activeId;
+    }
+
+    function onScrollSpy() {
+      if (Date.now() < clickLockUntil) return;
+      const id = getActiveTabFromScroll();
+      setActiveTabUI(id, false, true);
+    }
+
+    function openTab(tabId, instant) {
+      const target = document.getElementById("tab-" + tabId);
+      if (!target) return;
+      setActiveTabUI(tabId, !!instant, false);
+      clickLockUntil = Date.now() + (instant ? 120 : 850);
+      if (tabId === "overview") {
+        window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+      } else {
+        const headerH = (document.querySelector(".topbar")?.offsetHeight || 64);
+        const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - 18);
+        window.scrollTo({ top: y, behavior: instant ? "auto" : "smooth" });
+      }
       try { history.replaceState(null, "", "#" + tabId); } catch (_) {}
     }
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => openTab(btn.dataset.tab));
+    navBtns.forEach(btn => {
+      btn.addEventListener("click", () => openTab(btn.dataset.tab, false));
     });
     document.querySelectorAll(".study-item").forEach(btn => {
       btn.addEventListener("click", () => renderStudy(btn.dataset.study));
     });
 
-    // Initialize Studies pane with LFA first
+    window.addEventListener("scroll", () => {
+      if (scrollRaf !== null) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = null;
+        onScrollSpy();
+      });
+    }, { passive: true });
+
+    window.addEventListener("resize", () => {
+      const activeBtn = navBtns.find(b => b.dataset.tab === currentTabId);
+      if (activeBtn) moveUnderline(activeBtn, currentTabId, true);
+      onScrollSpy();
+    });
+
+    // Clear click-lock early once scrolling finishes
+    let scrollEndTimer = null;
+    window.addEventListener("scroll", () => {
+      if (scrollEndTimer) clearTimeout(scrollEndTimer);
+      scrollEndTimer = setTimeout(() => { clickLockUntil = 0; }, 140);
+    }, { passive: true });
+
+    // Initialize Studies pane with LFA first, then position underline & hash target
     renderStudy("lfa");
     const initHash = location.hash.replace("#", "");
     if (initHash && document.getElementById("tab-" + initHash)) {
-      openTab(initHash);
+      requestAnimationFrame(() => openTab(initHash, true));
+    } else {
+      requestAnimationFrame(() => setActiveTabUI(getActiveTabFromScroll(), true, false));
     }
+    window.addEventListener("load", () => {
+      const activeBtn = navBtns.find(b => b.dataset.tab === currentTabId);
+      if (activeBtn) moveUnderline(activeBtn, currentTabId, true);
+    });
   </script>
 </body>
 </html>

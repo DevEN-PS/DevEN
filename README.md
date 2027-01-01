@@ -278,7 +278,7 @@ Yes. DevEN is released under a **Non-Commercial, Standalone-Use-Only License** a
 
 ## Requirements, Signing & License
 
-- **OS:** Windows 10 / 11 (x64) · **Runtime:** Microsoft Visual C++ 2015–2022 Redistributable (x64)
+- **OS:** Windows 10 / 11 (x64) — no separate Visual C++ Redistributable install required (`vcruntime140.dll` and `vcruntime140_1.dll` are bundled)
 - **Optional:** Python 3.9–3.14 (x64) for `pip install devenui`, `pip install devenpy`, `DevEN.py`, or `.pyd` imports
 - **Digital Signatures:** Binaries are Authenticode-signed with a **self-signed** SHA-256 certificate. On external or corporate PCs, run `Install_DevEN_Certificate.ps1` (public `.cer` only) or ask IT to allowlist the installation folder.
 - **License:** **Non-Commercial, Standalone-Use-Only License.** Personal, educational, academic, and non-commercial research use is permitted as a standalone tool only. Commercial use and embedding, bundling, linking, or integrating DevEN binaries inside other software are prohibited without prior written permission. See [LICENSE](LICENSE).

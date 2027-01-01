@@ -23,6 +23,7 @@ Products
 
 Documentation (documents\)
 --------------------------
+  - documents\DevEN UI User Manual.html              (Interactive visual UI manual)
   - documents\DevEN_Technical_Reference_Manual.pdf   (Formulas, models & schemas)
   - documents\DevEN_User_Manual.pdf                  (devenui workstation guide)
   - documents\DevEN_API_Reference_devenpy.pdf        (devenpy API & CLI guide)
@@ -31,8 +32,8 @@ Documentation (documents\)
 Capacity & System Requirements
 ------------------------------
 - Unlimited buses across all study modules
-- Windows 10 / 11 (x64)
-- Microsoft Visual C++ 2015-2022 Redistributable (x64)
+- Windows 10 / 11 (x64) — no separate Visual C++ Redistributable needed
+  (vcruntime140.dll and vcruntime140_1.dll are bundled directly beside DevEN.exe)
 - Optional: Python 3.9-3.14 (x64) for pip install / DevEN.py / .pyd imports
 
 Digital Certificate Note
