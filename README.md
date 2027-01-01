@@ -15,7 +15,7 @@
 
 **Made in India (Bengaluru) · Featuring `devenpy` — India's First Pure-Rust Power System Analysis Python API & CLI**
 
-[**Live Website**](https://deven-ps.github.io/DevEN/) · [**DevEN UI User Manual**](https://deven-ps.github.io/DevEN/documents/DevEN%20UI%20User%20Manual.html) · [**Download Installer (.exe)**](https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe) · [**Portable (.zip)**](https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip) · [**Releases**](https://github.com/DevEN-PS/DevEN/releases/tag/v1.0.0) · [**Conversion Repo**](https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion)
+[**Live Website**](https://deven-ps.github.io/DevEN/) · [**Gallery (15 Figures)**](gallery/README.md) · [**DevEN UI User Manual**](https://deven-ps.github.io/DevEN/documents/DevEN%20UI%20User%20Manual.html) · [**Download Installer (.exe)**](https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/DevEN_Setup_1.0.0.exe) · [**Portable (.zip)**](https://github.com/DevEN-PS/DevEN/releases/download/v1.0.0/devenui_portable_1.0.0_win_x64.zip) · [**Releases**](https://github.com/DevEN-PS/DevEN/releases/tag/v1.0.0) · [**Conversion Repo**](https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion)
 
 *Free for academic, personal, and non-commercial research use ([LICENSE](LICENSE)). **For commercial use, contact [devarajedeva2002@gmail.com](mailto:devarajedeva2002@gmail.com).***
 
@@ -37,6 +37,7 @@ Built in **Bengaluru, India**, DevEN brings together everything power engineers,
 
 ## Table of Contents
 
+- [Gallery — 15 Workstation Screenshots](#gallery--15-workstation-screenshots)
 - [Products & Downloads](#products--downloads)
 - [Quick Start (`devenui` & `devenpy`)](#quick-start)
 - [Power System Studies (LFA, SCS, 3PH, HA, AF, N-m, P-V/Q-V, HC, DYN/EMT)](#power-system-studies--numerical-methods)
@@ -52,6 +53,19 @@ Built in **Bengaluru, India**, DevEN brings together everything power engineers,
 - [Manuals & DevEN UI User Manual](#manuals--guides)
 - [Frequently Asked Questions (FAQ)](#frequently-asked-questions-faq)
 - [Requirements, Signing, License & Contact](#requirements-signing--license)
+
+---
+
+## Gallery — 15 Workstation Screenshots
+
+Click any image or [**open the full 15-figure gallery**](gallery/README.md) (also available as an [**interactive web gallery with lightbox**](https://deven-ps.github.io/DevEN/gallery.html)):
+
+| | | |
+| :---: | :---: | :---: |
+| [![Figure 1 — Main Workstation](gallery/01_main_workstation.png)](gallery/README.md#figure-1--main-workstation-shell--welcome-tab)<br>**Fig. 1 — Workstation Shell** | [![Figure 3 — SLD Bus Mode](gallery/03_sld_bus_diagram.png)](gallery/README.md#figure-3--single-line-diagram--bus-mode--2d-drawing-tools)<br>**Fig. 3 — SLD Bus Mode** | [![Figure 6 — GIS Network Map](gallery/06_gis_network_map.png)](gallery/README.md#figure-6--interactive-gis-network-map)<br>**Fig. 6 — GIS Network Map** |
+| [![Figure 2 — 32-Sheet DB Editor](gallery/02_db_spreadsheet.png)](gallery/README.md#figure-2--32-sheet-database-spreadsheet-editor)<br>**Fig. 2 — 32-Sheet DB Editor** | [![Figure 8 — Results & Charts](gallery/08_results_lfa_charts.png)](gallery/README.md#figure-8--load-flow-results--analytics-charts)<br>**Fig. 8 — Results & Charts** | [![Figure 12 — DevEN AI Assistant](gallery/12_deven_ai_assistant.png)](gallery/README.md#figure-12--deven-ai-assistant-offline-local-onnx)<br>**Fig. 12 — DevEN AI Assistant** |
+
+**[→ View All 15 Captioned Figures in GitHub Gallery](gallery/README.md)** · **[→ View Interactive Web Gallery](https://deven-ps.github.io/DevEN/gallery.html)**
 
 ---
 

@@ -67,7 +67,6 @@
       color: var(--ink);
       font-family: var(--font-body);
       min-height: 100%;
-      scroll-behavior: smooth;
     }
 
     /* Subtle engineering graph-paper grid matching reference template */
@@ -244,8 +243,53 @@
     .b-sld      { background: #6366f1; }
     .c-db       { color: #9f1239; }
     .b-db       { background: #e11d48; }
+    .c-gallery  { color: #b45309; }
+    .b-gallery  { background: #f59e0b; }
     .c-about    { color: #111214; }
     .b-about    { background: #111214; }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+    .gal-card {
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none !important;
+      color: var(--ink) !important;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .gal-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(15, 16, 18, 0.09);
+    }
+    .gal-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top left;
+      border-bottom: 1px solid var(--line);
+    }
+    .gal-card-body { padding: 12px 14px; }
+    .gal-card-body strong {
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .gal-card-body span {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+      display: block;
+    }
 
     /* MONOCHROME STRUCTURAL COMPONENTS */
     .meta-strip {
@@ -562,6 +606,7 @@
       <button class="nav-btn" data-tab="gis">GIS</button>
       <button class="nav-btn" data-tab="sld">SLD</button>
       <button class="nav-btn" data-tab="db">DB</button>
+      <button class="nav-btn" data-tab="gallery">Gallery</button>
       <button class="nav-btn" data-tab="about">About</button>
     </nav>
   </header>
@@ -880,7 +925,50 @@ c.solve_load_flow(method="nr")</pre>
       </div>
     </section>
 
-    <!-- TAB 7: ABOUT -->
+    <!-- TAB 7: GALLERY -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="slide-head">
+        <h1 class="slide-title c-gallery">WORKSTATION<br />SCREENSHOT<br />GALLERY</h1>
+        <div class="slide-bar b-gallery"></div>
+        <p class="slide-sub c-gallery">15 CURATED FIGURES &middot; SLD &middot; GIS &middot; DB &middot; STUDIES &middot; AI</p>
+      </div>
+
+      <p style="font-size:0.96rem;color:var(--ink-soft);max-width:760px;line-height:1.6;margin-top:0;">Preview key modules inside <strong>devenui</strong> below, or open the full interactive gallery with all 15 captioned figures and click-to-zoom lightbox viewing.</p>
+
+      <div class="gal-grid">
+        <a class="gal-card" href="gallery.html#fig-1">
+          <img src="gallery/01_main_workstation.png" alt="Figure 1 — Main Workstation Shell & Welcome Tab" />
+          <div class="gal-card-body"><strong>Figure 1 — Workstation Shell</strong><span>Menus, 32-category Elements Tree, Welcome tab, Output Bar &amp; CMD prompt.</span></div>
+        </a>
+        <a class="gal-card" href="gallery.html#fig-3">
+          <img src="gallery/03_sld_bus_diagram.png" alt="Figure 3 — Single-Line Diagram (Bus Mode)" />
+          <div class="gal-card-body"><strong>Figure 3 — SLD Bus Mode</strong><span>Voltage-colored schematics, live flows, 2D tools &amp; floating Graph Meter.</span></div>
+        </a>
+        <a class="gal-card" href="gallery.html#fig-6">
+          <img src="gallery/06_gis_network_map.png" alt="Figure 6 — Interactive GIS Network Map" />
+          <div class="gal-card-body"><strong>Figure 6 — GIS Network Map</strong><span>Slippy basemaps, zoom-gated flow chevrons, search &amp; route bends.</span></div>
+        </a>
+        <a class="gal-card" href="gallery.html#fig-2">
+          <img src="gallery/02_db_spreadsheet.png" alt="Figure 2 — 32-Sheet Database Spreadsheet Editor" />
+          <div class="gal-card-body"><strong>Figure 2 — 32-Sheet DB Editor</strong><span>Formula bar, AutoFilter dropdowns &amp; single-page scrolling grid.</span></div>
+        </a>
+        <a class="gal-card" href="gallery.html#fig-8">
+          <img src="gallery/08_results_lfa_charts.png" alt="Figure 8 — Load Flow Results & Analytics Charts" />
+          <div class="gal-card-body"><strong>Figure 8 — Results &amp; Charts</strong><span>KPI cards, voltage profiles, loading histograms &amp; direct exports.</span></div>
+        </a>
+        <a class="gal-card" href="gallery.html#fig-12">
+          <img src="gallery/12_deven_ai_assistant.png" alt="Figure 12 — DevEN AI Assistant" />
+          <div class="gal-card-body"><strong>Figure 12 — DevEN AI Assistant</strong><span>Local DB Q&amp;A, LFA settings confirmation &amp; .dvs command drafting.</span></div>
+        </a>
+      </div>
+
+      <div class="btn-row" style="margin-top:22px;">
+        <a class="btn" href="gallery.html">View Full Gallery (All 15 Figures) &rarr;</a>
+        <a class="btn ghost" href="documents/DevEN%20UI%20User%20Manual.html">Open UI User Manual</a>
+      </div>
+    </section>
+
+    <!-- TAB 8: ABOUT -->
     <section id="tab-about" class="tab-panel">
       <div class="slide-head">
         <h1 class="slide-title c-about">ABOUT<br />DEVEN &amp;<br />TEAM</h1>
@@ -1117,6 +1205,7 @@ c.solve_load_flow(method="nr")</pre>
       gis: "#0f766e",
       sld: "#4338ca",
       db: "#9f1239",
+      gallery: "#b45309",
       about: "#111214",
     };
 
@@ -1203,11 +1292,11 @@ c.solve_load_flow(method="nr")</pre>
       setActiveTabUI(tabId, !!instant, false);
       clickLockUntil = Date.now() + (instant ? 120 : 850);
       if (tabId === "overview") {
-        window.scrollTo({ top: 0, behavior: instant ? "auto" : "smooth" });
+        window.scrollTo({ top: 0, behavior: instant ? "instant" : "smooth" });
       } else {
         const headerH = (document.querySelector(".topbar")?.offsetHeight || 64);
         const y = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - 18);
-        window.scrollTo({ top: y, behavior: instant ? "auto" : "smooth" });
+        window.scrollTo({ top: y, behavior: instant ? "instant" : "smooth" });
       }
       try { history.replaceState(null, "", "#" + tabId); } catch (_) {}
     }

@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevEN Gallery — 15 Workstation Screenshots | Develop Electric Network</title>
+  <meta name="description" content="Explore 15 screenshots of DevEN (Develop Electric Network): Main Workstation, 32-sheet DB Spreadsheet, Bus & Substation SLD, 40-block EMT Mode, GIS Network Map, CAD Map Export, Load Flow/SCS/P-V/Q-V Results, Code Studio, offline DevEN AI, Study Settings, SLD Styling, and Multi-Select Filters." />
+  <link rel="canonical" href="https://deven-ps.github.io/DevEN/gallery.html" />
+  <link rel="icon" type="image/x-icon" href="assets/DevEN.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #0f1012;
+      --ink-soft: #4b4f56;
+      --ink-muted: #767b84;
+      --line: #e2e5e9;
+      --line-strong: #111214;
+      --surface: #fafafa;
+      --accent: #046c4e;
+      --grid: rgba(17, 18, 20, 0.04);
+      --top-h: 64px;
+      --font-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", "Consolas", monospace;
+      --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+    }
+    body {
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 32px 32px;
+      padding-top: var(--top-h);
+      padding-bottom: 56px;
+    }
+    a { color: var(--ink); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--top-h);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--line-strong);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; white-space: nowrap; }
+    .brand img { width: 34px; height: 34px; border-radius: 7px; }
+    .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.24rem; letter-spacing: 0.04em; display: block; line-height: 1.05; }
+    .brand-sub { font-family: var(--font-mono); font-size: 0.56rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); display: block; margin-top: 2px; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 8px 13px;
+      border: 1.5px solid var(--ink);
+      background: var(--ink);
+      color: #fff !important;
+      text-decoration: none !important;
+    }
+    .btn:hover { background: #2c2e33; }
+    .btn.ghost { background: #fff; color: var(--ink) !important; }
+    .btn.ghost:hover { background: #f2f3f5; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 40px 28px 24px; }
+    .hero { border-bottom: 1.5px solid var(--line); padding-bottom: 24px; margin-bottom: 28px; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.1rem, 4.4vw, 3.3rem);
+      line-height: 1.04;
+      text-transform: uppercase;
+      margin: 0;
+      color: var(--accent);
+    }
+    .hero-bar { width: 64px; height: 5px; background: #68b812; margin: 14px 0 12px; }
+    .hero p { margin: 0; max-width: 760px; font-size: 0.96rem; line-height: 1.6; color: var(--ink-soft); }
+
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 0 0 28px;
+    }
+    .jump-bar a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink-soft);
+    }
+    .jump-bar a:hover { border-color: var(--ink); color: var(--ink); text-decoration: none; }
+
+    .fig-card {
+      background: #fff;
+      border: 1.5px solid var(--ink);
+      margin-bottom: 30px;
+      scroll-margin-top: calc(var(--top-h) + 20px);
+    }
+    .fig-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+    .fig-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--ink);
+      color: #fff;
+      padding: 2px 8px;
+      margin-right: 10px;
+    }
+    .fig-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .fig-zoom {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 4px 10px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .fig-zoom:hover { border-color: var(--ink); background: #f2f3f5; }
+    .fig-img-wrap { background: #eef0f3; cursor: zoom-in; overflow: hidden; }
+    .fig-img-wrap img { display: block; width: 100%; height: auto; }
+    .fig-caption {
+      padding: 14px 18px;
+      border-top: 1px solid var(--line);
+      font-size: 0.93rem;
+      line-height: 1.58;
+      color: var(--ink-soft);
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 16, 18, 0.92);
+      z-index: 999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
+    .lightbox.open { display: flex; }
+    .lb-img {
+      max-width: 96vw;
+      max-height: 78vh;
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      background: #fff;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+    }
+    .lb-bar {
+      margin-top: 14px;
+      max-width: 980px;
+      width: 100%;
+      color: #f3f4f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .lb-meta strong { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.03em; display: block; }
+    .lb-meta span { font-size: 0.86rem; color: #d1d5db; }
+    .lb-btns { display: flex; gap: 8px; }
+    .lb-btn {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 7px 12px;
+      background: #1f2937;
+      color: #fff;
+      border: 1px solid #4b5563;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: #374151; }
+
+    .foot-cta {
+      margin-top: 32px;
+      padding: 22px 24px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .foot-cta p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+
+    @media (max-width: 720px) {
+      .topbar { padding: 0 14px; }
+      main { padding: 26px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <img src="assets/DevEN.png" alt="DevEN" />
+      <span>
+        <span class="brand-name">DevEN</span>
+        <span class="brand-sub">Workstation Gallery</span>
+      </span>
+    </a>
+    <div class="top-actions">
+      <a class="btn ghost" href="index.html#gallery">&larr; Back to Home</a>
+      <a class="btn ghost" href="documents/DevEN%20UI%20User%20Manual.html">UI User Manual</a>
+      <a class="btn" href="https://github.com/DevEN-PS/DevEN/releases/tag/v1.0.0">Download</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>DevEN Gallery</h1>
+      <div class="hero-bar"></div>
+      <p>15 curated views covering the desktop workstation shell, 32-sheet database editor, Bus &amp; Substation Single-Line Diagrams, 40-block EMT palette, interactive GIS maps, CAD-matched exports, power system study results, Code Studio, offline DevEN AI, and multi-select filter dialogs. Click any figure to view full screen (use &larr; / &rarr; / Esc).</p>
+    </div>
+
+    <nav class="jump-bar" id="jump-bar" aria-label="Jump to figure"></nav>
+    <div id="gallery-list"></div>
+
+    <div class="foot-cta">
+      <p><strong>Want control-by-control documentation?</strong> Open the illustrated DevEN UI User Manual covering every menu, icon, tab, study, and popup.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn ghost" href="index.html">Back to Overview</a>
+        <a class="btn" href="documents/DevEN%20UI%20User%20Manual.html">Open UI User Manual &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full-screen figure preview">
+    <img class="lb-img" id="lb-img" src="" alt="" />
+    <div class="lb-bar">
+      <div class="lb-meta">
+        <strong id="lb-title"></strong>
+        <span id="lb-desc"></span>
+      </div>
+      <div class="lb-btns">
+        <button class="lb-btn" id="lb-prev" type="button">&larr; Prev</button>
+        <button class="lb-btn" id="lb-next" type="button">Next &rarr;</button>
+        <button class="lb-btn" id="lb-close" type="button">Close (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FIGURES = [
+      {
+        num: 1,
+        id: "fig-1",
+        file: "gallery/01_main_workstation.png",
+        title: "Main Workstation Shell & Welcome Tab",
+        desc: "Unified Windows desktop interface combining top menus, quick-view toggles, a live Elements Tree with all 32 database categories, chrome tabs, the Welcome home page, an Output Bar (Process, Errors, Report), and a direct CMD prompt."
+      },
+      {
+        num: 2,
+        id: "fig-2",
+        file: "gallery/02_db_spreadsheet.png",
+        title: "32-Sheet Database Spreadsheet Editor",
+        desc: "Excel-style grid editor supporting single-page continuous scrolling across all 32 network tables including buses, generators, lines, 2W/3W transformers, HVDC/FACTS, and substations. Includes formula bar, AutoFilter dropdowns, alignment controls, undo/redo, and shaded computed result columns."
+      },
+      {
+        num: 3,
+        id: "fig-3",
+        file: "gallery/03_sld_bus_diagram.png",
+        title: "Single-Line Diagram — Bus Mode & 2D Drawing Tools",
+        desc: "Interactive bus-level schematic canvas with left element placement tools, right view/routing controls, optional 2D drawing shapes, voltage-based coloring, live MW/Mvar flows, and a floating Graph Meter. Supports Auto-Draw layout, route bends, multi-select dragging, and Alt+G Quick Draw."
+      },
+      {
+        num: 4,
+        id: "fig-4",
+        file: "gallery/04_sld_substation_mode.png",
+        title: "Single-Line Diagram — Substation (SS) Concentric Mode",
+        desc: "Concentric multi-ring substation diagram mode automatically grouping buses by transformer connectivity and substation metadata. Displays aggregated generators, loads, shunts, multi-voltage labels, and supports 1-hop/2-hop expansion and route bends just like Bus mode."
+      },
+      {
+        num: 5,
+        id: "fig-5",
+        file: "gallery/05_sld_emt_blocks.png",
+        title: "Dynamic & EMT Mode (40-Block Schematic Palette)",
+        desc: "Optional isolated dynamic modeling workspace activated from Settings, exposing 40 EMT/RMS schematic blocks across sources, machines, converters, lines, arresters, and controls. Designed for transient stability, 3-phase Dommel EMT, and hybrid RMS-EMT studies."
+      },
+      {
+        num: 6,
+        id: "fig-6",
+        file: "gallery/06_gis_network_map.png",
+        title: "Interactive GIS Network Map",
+        desc: "High-speed geographic network viewer supporting OpenStreetMap, Esri ArcGIS, Google Maps, Bing Maps, IGN Geoportail, and custom WMS/WMTS layers. Displays buses, lines, route bends, zoom-gated flow chevrons, live lat/lon/zoom readout, search, and Bus-to-Substation coordinate sync."
+      },
+      {
+        num: 7,
+        id: "fig-7",
+        file: "gallery/07_gis_map_export.png",
+        title: "CAD-Matched GIS Map Export (KMZ / HTML / SVG / PDF)",
+        desc: "Unified export layout dialog with Full, Current View, Custom Box, and Polygon region selection. Locks export styling to the chosen bottom-left scale bar distance (km) so fonts, bus sizes, line widths, and chevrons match identically across PDF, SVG, HTML, and KMZ outputs."
+      },
+      {
+        num: 8,
+        id: "fig-8",
+        file: "gallery/08_results_lfa_charts.png",
+        title: "Load Flow Results & Analytics Charts",
+        desc: "Interactive summary dashboard showing KPI cards, voltage profile charts, branch loading histograms, and 11 detailed result sub-tabs alongside custom DLL report exports. Supports instant MW/kW/MVA and pu/kV unit switching plus Excel, Word, PDF, and CSV exports."
+      },
+      {
+        num: 9,
+        id: "fig-9",
+        file: "gallery/09_results_scs_faults.png",
+        title: "Short Circuit Study (SCS) Results & Breaker Duty",
+        desc: "Sequence-network fault analysis view aligned with IEC 60909:2016 and ANSI/IEEE C37 standards covering 3-Phase, SLG, LL, and DLG faults. Presents symmetrical/peak currents, equivalent X/R ratios, fault MVA, branch contributions, and breaker duty across 8 sub-tabs."
+      },
+      {
+        num: 10,
+        id: "fig-10",
+        file: "gallery/10_results_pv_qv_stability.png",
+        title: "P-V / Q-V Voltage Stability Curves",
+        desc: "Dedicated interactive stability workspace for active and reactive power sweeps with live nose-point and Q-margin visualization. Tracks generator Q-limit clamping, constant Q/PF/voltage-control modes, and Continuation Power Flow turning points."
+      },
+      {
+        num: 11,
+        id: "fig-11",
+        file: "gallery/11_code_studio.png",
+        title: "Code Studio & .dvs / Python Automation",
+        desc: "Built-in multi-tab script editor for authoring, editing, and running replayable .dvs automation scripts and Python workflows alongside the Output Bar and CMD prompt. Pairs directly with the live UI action recorder (Ctrl+Shift+R) and Split-Screen mode."
+      },
+      {
+        num: 12,
+        id: "fig-12",
+        file: "gallery/12_deven_ai_assistant.png",
+        title: "DevEN AI Assistant (Offline Local ONNX)",
+        desc: "Built-in conversational assistant (Ctrl+Shift+A) with chat history, live database queries, Load Flow confirmation cards before solving, and editable .dvs command generation. Runs locally with optional ONNX runtime models under assets/ai/."
+      },
+      {
+        num: 13,
+        id: "fig-13",
+        file: "gallery/13_study_settings.png",
+        title: "Study Settings — All 11 Integrated Study Engines",
+        desc: "Unified configuration dialog with fast switcher pills for LFA, SCS, 3PH, Harmonics, Arc Flash, Contingency (N-m), Hosting Capacity, P-V, Q-V, Dynamics, and EMT. Controls solver selection (NR, FDXB/FDBX, Dishonest NR, GS, DC), tolerances, Q-limits, LTC taps, and export rules."
+      },
+      {
+        num: 14,
+        id: "fig-14",
+        file: "gallery/14_sld_settings.png",
+        title: "SLD Settings — Bus & Substation Styling & Colors",
+        desc: "Per-tab diagram styling popup separating Bus and Substation (SS) configurations across Units & Flows, Sizes & Labels, Voltage & Elements, Heatmap & Limits, and 2D Drawings. Supports color-by-voltage, area, zone, or owner with a 28-swatch color picker."
+      },
+      {
+        num: 15,
+        id: "fig-15",
+        file: "gallery/15_select_bus_multifilter.png",
+        title: "Select Bus Picker with Multi-Select Filters",
+        desc: "Shared selection dialog used in both SLD and GIS workflows featuring multi-select checkbox dropdowns for Area, Zone, Owner, and Voltage kV (shown expanded with 500 kV and 138 kV checked). Displays all rows in one scrollable page with search and instant Reset Filters."
+      }
+    ];
+
+    const jumpBar = document.getElementById("jump-bar");
+    const listEl = document.getElementById("gallery-list");
+
+    jumpBar.innerHTML = FIGURES.map(f => `<a href="#${f.id}">Fig. ${f.num}</a>`).join("");
+    listEl.innerHTML = FIGURES.map((f, idx) => `
+      <article class="fig-card" id="${f.id}">
+        <div class="fig-head">
+          <div><span class="fig-num">Figure ${f.num}</span><span class="fig-title">${f.title}</span></div>
+          <button class="fig-zoom" type="button" onclick="openLb(${idx})">Enlarge &#x2922;</button>
+        </div>
+        <div class="fig-img-wrap" onclick="openLb(${idx})">
+          <img src="${f.file}" alt="Figure ${f.num} — ${f.title}" loading="${idx < 2 ? 'eager' : 'lazy'}" />
+        </div>
+        <div class="fig-caption">${f.desc}</div>
+      </article>
+    `).join("");
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbTitle = document.getElementById("lb-title");
+    const lbDesc = document.getElementById("lb-desc");
+    let activeIdx = 0;
+
+    function showLb(idx) {
+      activeIdx = (idx + FIGURES.length) % FIGURES.length;
+      const f = FIGURES[activeIdx];
+      lbImg.src = f.file;
+      lbImg.alt = `Figure ${f.num} — ${f.title}`;
+      lbTitle.textContent = `Figure ${f.num} — ${f.title}`;
+      lbDesc.textContent = f.desc;
+    }
+    function openLb(idx) {
+      showLb(idx);
+      lb.classList.add("open");
+    }
+    function closeLb() {
+      lb.classList.remove("open");
+    }
+
+    document.getElementById("lb-prev").addEventListener("click", () => showLb(activeIdx - 1));
+    document.getElementById("lb-next").addEventListener("click", () => showLb(activeIdx + 1));
+    document.getElementById("lb-close").addEventListener("click", closeLb);
+    lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
+    window.addEventListener("keydown", (e) => {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") showLb(activeIdx - 1);
+      else if (e.key === "ArrowRight") showLb(activeIdx + 1);
+    });
+  </script>
+</body>
+</html>
