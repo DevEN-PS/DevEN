@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DevEN UI User Manual</title>
   <meta http-equiv="refresh" content="0; url=DevEN_UI_User_Manual/index.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     body {
       margin: 0;
@@ -12,33 +15,45 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: "Segoe UI", Tahoma, sans-serif;
-      background: #F3F4F6;
-      color: #111827;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(to right, rgba(17, 18, 20, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 18, 20, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: #0f1012;
     }
     .card {
-      background: #FFFFFF;
-      border: 1px solid #D1D5DB;
-      border-top: 4px solid #107C41;
-      border-radius: 6px;
-      padding: 28px 34px;
+      background: #ffffff;
+      border: 1.5px solid #111214;
+      border-top: 5px solid #046c4e;
+      padding: 32px 38px;
       text-align: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
       max-width: 440px;
     }
-    h1 { margin: 0 0 8px; font-size: 20px; color: #107C41; }
-    p { margin: 0 0 18px; font-size: 13px; color: #4B5563; }
+    h1 {
+      margin: 0 0 8px;
+      font-family: "Chakra Petch", "Segoe UI", sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #046c4e;
+    }
+    p { margin: 0 0 20px; font-size: 0.92rem; color: #4b4f56; }
     a {
       display: inline-block;
-      background: #107C41;
-      color: #FFFFFF;
+      background: #0f1012;
+      color: #ffffff;
       text-decoration: none;
-      padding: 9px 18px;
-      border-radius: 4px;
+      padding: 10px 20px;
+      font-family: "IBM Plex Mono", "Consolas", monospace;
       font-weight: 600;
-      font-size: 13px;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1.5px solid #0f1012;
     }
-    a:hover { background: #0C6233; }
+    a:hover { background: #2c2e33; }
   </style>
   <script>
     window.location.replace('DevEN_UI_User_Manual/index.html');
