@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to DevEN</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: #F8F8F8;
+      color: #111827;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+    .sheet {
+      max-width: 980px;
+      margin: 28px auto;
+      background: #FFFFFF;
+      border: 1px solid #9CA3AF;
+    }
+    .head {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 18px 24px;
+      border-bottom: 2px solid #B91C1C;
+      gap: 16px;
+    }
+    .id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .id img { width: 40px; height: 40px; object-fit: contain; }
+    h1 { margin: 0; font-size: 26px; font-weight: 800; color: #B91C1C; letter-spacing: -0.3px; }
+    .sub { font-size: 12px; font-weight: 700; color: #7F1D1D; text-transform: uppercase; letter-spacing: 0.6px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tb {
+      padding: 6px 13px;
+      border: 1px solid #B91C1C;
+      background: #FFFFFF;
+      color: #B91C1C;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .tb:hover { background: #F3F4F6; }
+    .tb.fill { background: #B91C1C; color: #FFFFFF; }
+    .tb.fill:hover { background: #991B1B; }
+    .row2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      border-bottom: 1px solid #D1D5DB;
+    }
+    .cell {
+      padding: 16px 24px;
+    }
+    .cell + .cell {
+      border-left: 1px solid #D1D5DB;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: #B91C1C;
+    }
+    .note { margin: 0; font-size: 13px; color: #374151; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      border: 1px solid #D1D5DB;
+      padding: 6px 9px;
+      text-align: left;
+      font-size: 12.2px;
+    }
+    th { background: #F9FAFB; color: #7F1D1D; font-weight: 700; }
+    td.mono { font-family: Consolas, monospace; color: #991B1B; }
+    .code {
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #B91C1C;
+      background: #F9FAFB;
+      padding: 6px 10px;
+      border: 1px solid #D1D5DB;
+      margin: 4px 0 10px;
+    }
+    .toolbar-guide {
+      padding: 16px 24px 12px;
+      border-bottom: 1px solid #D1D5DB;
+    }
+    .toolbar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .section-block {
+      padding: 16px 24px 14px;
+      border-bottom: 1px solid #D1D5DB;
+    }
+    .py-split {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      margin-top: 6px;
+    }
+    .py-col {
+      position: relative;
+      overflow: hidden;
+      padding: 4px 0;
+    }
+    .py-col + .py-col {
+      padding-left: 36px;
+      border-left: 1px solid #D1D5DB;
+    }
+    .py-watermark {
+      position: absolute;
+      inset: 0;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.7;
+      color: #B91C1C;
+      opacity: 0.11;
+      white-space: pre;
+      pointer-events: none;
+      user-select: none;
+      overflow: hidden;
+    }
+    .py-front {
+      position: relative;
+      z-index: 1;
+    }
+    .py-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #B91C1C;
+      letter-spacing: -0.3px;
+      margin: 0;
+      line-height: 1.15;
+    }
+    .py-sub {
+      font-size: 11.2px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #6B7280;
+      margin: 2px 0 12px;
+    }
+    .py-points {
+      margin: 0 0 14px;
+      padding: 0;
+      list-style: none;
+      font-size: 12.6px;
+      color: #1F2937;
+      line-height: 1.75;
+    }
+    .py-points li span {
+      color: #B91C1C;
+      font-weight: 700;
+      margin-right: 6px;
+    }
+    .py-flow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 16px;
+      flex-wrap: nowrap;
+    }
+    .py-step {
+      flex: 1;
+      min-width: 0;
+    }
+    .py-step b {
+      display: block;
+      font-size: 13.5px;
+      color: #111827;
+      font-weight: 800;
+      margin-bottom: 1px;
+    }
+    .py-step.engine b { color: #B91C1C; }
+    .py-step span {
+      display: block;
+      font-family: Consolas, monospace;
+      font-size: 10.6px;
+      color: #4B5563;
+      line-height: 1.35;
+    }
+    .py-arr {
+      font-size: 20px;
+      font-weight: 700;
+      color: #B91C1C;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .py-note {
+      margin: 0 0 12px;
+      font-size: 12.2px;
+      color: #374151;
+    }
+    .pip-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0 5px;
+      border-bottom: 1.5px solid #B91C1C;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #111827;
+    }
+    .pip-line .prompt { color: #B91C1C; margin-right: 6px; }
+    .copy-link {
+      border: none;
+      background: transparent;
+      color: #B91C1C;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 0;
+      cursor: pointer;
+    }
+    .copy-link:hover { text-decoration: underline; }
+    .doc-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid #D1D5DB;
+    }
+    .doc-bar a {
+      padding: 13px 18px;
+      text-decoration: none;
+      color: #111827;
+      border-right: 1px solid #D1D5DB;
+      display: block;
+    }
+    .doc-bar a:last-child { border-right: none; }
+    .doc-bar a:hover { background: #F9FAFB; }
+    .doc-bar b { display: block; color: #B91C1C; font-size: 12.8px; }
+    .doc-bar span { color: #6B7280; font-size: 11.5px; }
+    .foot {
+      padding: 11px 24px;
+      background: #F3F4F6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.8px;
+      color: #4B5563;
+    }
+    .foot a { color: #B91C1C; text-decoration: none; font-weight: 600; margin-left: 14px; }
+    .foot a:hover { text-decoration: underline; }
+    @media (max-width: 780px) {
+      .sheet { margin: 0; border-left: none; border-right: none; }
+      .head { grid-template-columns: 1fr; }
+      .row2 { grid-template-columns: 1fr; }
+      .cell + .cell { border-left: none; border-top: 1px solid #D1D5DB; }
+      .py-split { grid-template-columns: 1fr; gap: 22px; }
+      .py-col + .py-col { padding-left: 0; padding-top: 18px; border-left: none; border-top: 1px solid #D1D5DB; }
+      .doc-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="head">
+      <div class="id">
+        <img src="web/assets/DevEN.png" alt="DevEN" />
+        <div>
+          <h1>DevEN</h1>
+          <div class="sub">Develop Electric Network</div>
+        </div>
+      </div>
+      <div class="toolbar">
+        <a class="tb fill" href="deven://open">Open File</a>
+        <a class="tb" href="deven://examples">Examples</a>
+        <a class="tb" href="deven://new">New Case</a>
+        <a class="tb" href="deven://convert">Converter</a>
+        <a class="tb" href="deven://web">DevEN Web</a>
+      </div>
+    </div>
+
+    <div class="toolbar-guide">
+      <h2>Top Toolbar Icons</h2>
+      <svg class="toolbar-svg" viewBox="0 0 920 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DevEN Top Toolbar Icon Guide">
+        <defs>
+          <marker id="arrU" viewBox="0 0 8 8" refX="4" refY="1" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1,7 L4,1 L7,7" fill="none" stroke="#B91C1C" stroke-width="1.3"/>
+          </marker>
+          <marker id="arrD" viewBox="0 0 8 8" refX="4" refY="7" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1,1 L4,7 L7,1" fill="none" stroke="#B91C1C" stroke-width="1.3"/>
+          </marker>
+        </defs>
+
+        <!-- Subtle bar strip behind the 14 icons -->
+        <rect x="20" y="88" width="862" height="48" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1" rx="2"/>
+
+        <!-- 1: SLD (x=46) -->
+        <rect x="29" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <line x1="36" y1="103" x2="56" y2="103" stroke="#111827" stroke-width="1.8"/>
+        <line x1="36" y1="121" x2="56" y2="121" stroke="#111827" stroke-width="1.8"/>
+        <circle cx="46" cy="112" r="5.5" fill="none" stroke="#111827" stroke-width="1.6"/>
+        <line x1="46" y1="103" x2="46" y2="121" stroke="#111827" stroke-width="1.5"/>
+
+        <!-- 2: GIS Map (x=104) -->
+        <rect x="87" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <path d="M94,104 L100,101 L108,105 L114,102 L114,119 L108,122 L100,118 L94,121 Z" fill="none" stroke="#111827" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="104" cy="111" r="2.6" fill="#111827"/>
+
+        <!-- 3: DevEN AI (x=162) -->
+        <rect x="145" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <path d="M160,102 L162.8,109.5 L170,112 L162.8,114.5 L160,122 L157.2,114.5 L150,112 L157.2,109.5 Z" fill="none" stroke="#111827" stroke-width="1.4" stroke-linejoin="round"/>
+        <circle cx="170.5" cy="103.5" r="1.8" fill="#111827"/>
+
+        <!-- 4: Code Studio (x=220) -->
+        <rect x="203" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <polyline points="214,107 209,112 214,117" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <polyline points="226,107 231,112 226,117" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="222.5" y1="104.5" x2="217.5" y2="119.5" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- 5: Output Bar (x=278) -->
+        <rect x="261" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <rect x="268" y="103" width="20" height="18" rx="1.5" fill="none" stroke="#111827" stroke-width="1.5"/>
+        <rect x="268" y="114.5" width="20" height="6.5" fill="#111827"/>
+
+        <!-- 6: Elements Tree (x=336) - active tinted like toolbar -->
+        <rect x="319" y="95" width="34" height="34" rx="4" fill="#ECFDF5" stroke="#107C41" stroke-width="1.3"/>
+        <line x1="327" y1="104" x2="327" y2="120" stroke="#107C41" stroke-width="1.7"/>
+        <line x1="327" y1="104" x2="345" y2="104" stroke="#107C41" stroke-width="2"/>
+        <line x1="327" y1="112" x2="345" y2="112" stroke="#107C41" stroke-width="2"/>
+        <line x1="327" y1="120" x2="345" y2="120" stroke="#107C41" stroke-width="2"/>
+
+        <!-- 7: Results Chart (x=394) -->
+        <rect x="377" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <rect x="385" y="112" width="4" height="9" fill="#111827"/>
+        <rect x="392" y="104" width="4" height="17" fill="#111827"/>
+        <rect x="399" y="108" width="4" height="13" fill="#111827"/>
+
+        <!-- 8: CMD Console (x=452) -->
+        <rect x="435" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <rect x="442" y="103" width="20" height="18" rx="1.5" fill="none" stroke="#111827" stroke-width="1.5"/>
+        <polyline points="446,108 450,111.5 446,115" fill="none" stroke="#111827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="452" y1="115" x2="458" y2="115" stroke="#111827" stroke-width="1.6" stroke-linecap="round"/>
+
+        <!-- Divider -->
+        <line x1="487" y1="99" x2="487" y2="125" stroke="#CBD5E1" stroke-width="1.4"/>
+
+        <!-- 9: Record (x=522) -->
+        <rect x="505" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <circle cx="522" cy="112" r="6.5" fill="#DC2626"/>
+
+        <!-- 10: Pause / Resume (x=580) -->
+        <rect x="563" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <rect x="574" y="104" width="4.5" height="16" fill="#111827" rx="0.6"/>
+        <rect x="582" y="104" width="4.5" height="16" fill="#111827" rx="0.6"/>
+
+        <!-- 11: Load & Run Script (x=638) -->
+        <rect x="621" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <path d="M628,106 H635 L637.5,109 H648 V120 H628 Z" fill="none" stroke="#0F6B3A" stroke-width="1.7" stroke-linejoin="round"/>
+
+        <!-- 12: Study Dropdown (x=714) -->
+        <rect x="676" y="95" width="76" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <text x="706" y="116" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#111827">LFA</text>
+        <polyline points="731,110 735.5,114.5 740,110" fill="none" stroke="#4B5563" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- 13: Run Study (x=796) -->
+        <rect x="774" y="95" width="44" height="34" rx="4" fill="#107C41"/>
+        <polygon points="790,104 805,112 790,120" fill="#FFFFFF"/>
+
+        <!-- 14: Study Settings (x=854) -->
+        <rect x="837" y="95" width="34" height="34" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+        <circle cx="854" cy="112" r="6" fill="none" stroke="#111827" stroke-width="2.1"/>
+        <circle cx="854" cy="112" r="2.6" fill="none" stroke="#111827" stroke-width="1.4"/>
+        <path d="M854,102.5 V105 M854,119 V121.5 M844.5,112 H847 M861,112 H863.5 M847.3,105.3 L849,107 M859,117 L860.7,118.7 M847.3,118.7 L849,117 M859,107 L860.7,105.3" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+
+        <!-- TOP ARROWS (odd icons: 1, 3, 5, 7, 9, 11, 13) -->
+        <line x1="46" y1="93" x2="46" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+        <line x1="162" y1="93" x2="162" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+        <line x1="278" y1="93" x2="278" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+        <line x1="394" y1="93" x2="394" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+        <line x1="522" y1="93" x2="522" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+        <line x1="638" y1="93" x2="638" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+        <line x1="796" y1="93" x2="796" y2="52" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrU)"/>
+
+        <!-- TOP LABELS -->
+        <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+          <text x="56" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">SLD Diagram</text>
+          <text x="56" y="40" font-size="10.4" fill="#4B5563">Open / close SLD</text>
+
+          <text x="162" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">DevEN AI</text>
+          <text x="162" y="40" font-size="10.4" fill="#4B5563">Assistant (Ctrl+Shift+A)</text>
+
+          <text x="278" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">Output Bar</text>
+          <text x="278" y="40" font-size="10.4" fill="#4B5563">Process &amp; error logs</text>
+
+          <text x="394" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">Results</text>
+          <text x="394" y="40" font-size="10.4" fill="#4B5563">Study result tables</text>
+
+          <text x="522" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">Record Script</text>
+          <text x="522" y="40" font-size="10.4" fill="#4B5563">Save .dvs / .dvjson</text>
+
+          <text x="638" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">Run Script</text>
+          <text x="638" y="40" font-size="10.4" fill="#4B5563">Load .dvs / .dvjson</text>
+
+          <text x="796" y="25" font-size="11.8" font-weight="700" fill="#B91C1C">Run Study</text>
+          <text x="796" y="40" font-size="10.4" fill="#4B5563">Execute active (F5)</text>
+        </g>
+
+        <!-- BOTTOM ARROWS (even icons: 2, 4, 6, 8, 10, 12, 14) -->
+        <line x1="104" y1="131" x2="104" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+        <line x1="220" y1="131" x2="220" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+        <line x1="336" y1="131" x2="336" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+        <line x1="452" y1="131" x2="452" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+        <line x1="580" y1="131" x2="580" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+        <line x1="714" y1="131" x2="714" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+        <line x1="854" y1="131" x2="854" y2="171" stroke="#B91C1C" stroke-width="1.2" marker-end="url(#arrD)"/>
+
+        <!-- BOTTOM LABELS -->
+        <g font-family="Segoe UI, sans-serif" text-anchor="middle">
+          <text x="104" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">GIS Map</text>
+          <text x="104" y="206" font-size="10.4" fill="#4B5563">Geographic view</text>
+
+          <text x="220" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">Code Studio</text>
+          <text x="220" y="206" font-size="10.4" fill="#4B5563">Editor (Ctrl+Shift+E)</text>
+
+          <text x="336" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">Elements Tree</text>
+          <text x="336" y="206" font-size="10.4" fill="#4B5563">Network tree panel</text>
+
+          <text x="452" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">CMD Bar</text>
+          <text x="452" y="206" font-size="10.4" fill="#4B5563">Command prompt</text>
+
+          <text x="580" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">Pause / Resume</text>
+          <text x="580" y="206" font-size="10.4" fill="#4B5563">Active rec or replay</text>
+
+          <text x="714" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">Select Study</text>
+          <text x="714" y="206" font-size="10.4" fill="#4B5563">LFA, SCS, 3PH, HA...</text>
+
+          <text x="854" y="191" font-size="11.8" font-weight="700" fill="#B91C1C">Study Settings</text>
+          <text x="854" y="206" font-size="10.4" fill="#4B5563">Solver options</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="section-block">
+      <h2>Supported Formats &mdash; Import, Conversion &amp; Export Flow</h2>
+      <svg class="toolbar-svg" viewBox="0 0 920 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Supported File Formats Data Flow Diagram">
+        <defs>
+          <marker id="arrR" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1,1 L7,4 L1,7" fill="none" stroke="#B91C1C" stroke-width="1.3"/>
+          </marker>
+          <marker id="arrL" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M7,1 L1,4 L7,7" fill="none" stroke="#B91C1C" stroke-width="1.3"/>
+          </marker>
+        </defs>
+
+        <!-- Column Headers -->
+        <text x="148" y="16" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#7F1D1D" letter-spacing="0.6">INPUTS &amp; CASE FILES</text>
+        <text x="460" y="16" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#7F1D1D" letter-spacing="0.6">CORE ENGINE</text>
+        <text x="772" y="16" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#7F1D1D" letter-spacing="0.6">CONVERSION &amp; OUTPUTS</text>
+
+        <!-- Left Box 1: Network Cases -->
+        <rect x="18" y="28" width="260" height="48" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+        <rect x="18" y="28" width="4" height="48" fill="#B91C1C"/>
+        <text x="32" y="47" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#111827">Network Cases (Open / Save)</text>
+        <text x="32" y="65" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#991B1B">.deven  .db  .sav  .cnv  .raw  .rawx</text>
+
+        <!-- Left Box 2: Spreadsheets -->
+        <rect x="18" y="88" width="260" height="48" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+        <rect x="18" y="88" width="4" height="48" fill="#B91C1C"/>
+        <text x="32" y="107" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#111827">Spreadsheets &amp; Data Tables</text>
+        <text x="32" y="125" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#991B1B">.xlsx  .csv  .json  (native I/O)</text>
+
+        <!-- Left Box 3: Automation Scripts -->
+        <rect x="18" y="148" width="260" height="44" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+        <rect x="18" y="148" width="4" height="44" fill="#B91C1C"/>
+        <text x="32" y="166" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#111827">Automation &amp; Replay Scripts</text>
+        <text x="32" y="183" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#991B1B">.dvs  .dvjson  .idv</text>
+
+        <!-- Connectors Left -> Hub -->
+        <path d="M278,52 H324 V92 H360" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrR)"/>
+        <line x1="278" y1="112" x2="360" y2="112" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrR)" marker-start="url(#arrL)"/>
+        <path d="M278,170 H324 V132 H360" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrR)"/>
+
+        <!-- Center Hub: DevEN -->
+        <rect x="364" y="54" width="192" height="114" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2"/>
+        <rect x="370" y="60" width="180" height="102" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text x="460" y="88" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" font-weight="800" fill="#B91C1C">DevEN</text>
+        <text x="460" y="106" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" fill="#7F1D1D">DEVELOP ELECTRIC NETWORK</text>
+        <line x1="392" y1="116" x2="528" y2="116" stroke="#D1D5DB" stroke-width="1"/>
+        <text x="460" y="133" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#374151">LFA &middot; SCS &middot; 3PH &middot; HA &middot; AF</text>
+        <text x="460" y="149" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" fill="#374151">N-m &middot; PV/QV &middot; HC &middot; EMT</text>
+
+        <!-- Connectors Hub -> Right -->
+        <path d="M556,92 H596 V52 H640" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrR)" marker-start="url(#arrL)"/>
+        <line x1="556" y1="112" x2="640" y2="112" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrR)"/>
+        <path d="M556,132 H596 V170 H640" fill="none" stroke="#B91C1C" stroke-width="1.4" marker-end="url(#arrR)"/>
+
+        <!-- Right Box 1: Bidirectional EMT Conversion -->
+        <rect x="642" y="28" width="260" height="48" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+        <rect x="898" y="28" width="4" height="48" fill="#B91C1C"/>
+        <text x="656" y="47" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#111827">EMT Conversion (Bidirectional)</text>
+        <text x="656" y="65" font-family="Consolas, monospace" font-size="11.1" font-weight="700" fill="#991B1B">.sav/.cnv/.raw/.rawx &harr; .pscx</text>
+
+        <!-- Right Box 2: Vector Diagrams -->
+        <rect x="642" y="88" width="260" height="48" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+        <rect x="898" y="88" width="4" height="48" fill="#B91C1C"/>
+        <text x="656" y="107" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#111827">Vector SLDs &amp; Print Export</text>
+        <text x="656" y="125" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#991B1B">.pdf  .svg  .dxf  .dwg</text>
+
+        <!-- Right Box 3: Reports & Plugins -->
+        <rect x="642" y="148" width="260" height="44" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.2"/>
+        <rect x="898" y="148" width="4" height="44" fill="#B91C1C"/>
+        <text x="656" y="166" font-family="Segoe UI, sans-serif" font-size="11.8" font-weight="700" fill="#111827">Reports &amp; Custom DLL Plugins</text>
+        <text x="656" y="183" font-family="Consolas, monospace" font-size="11.2" font-weight="700" fill="#991B1B">.docx  .pptx  .html  .xlsx  .txt</text>
+      </svg>
+    </div>
+
+    <div class="section-block">
+      <h2>Python Packages &amp; Script Automation</h2>
+      <div class="py-split">
+        <div class="py-col">
+          <div class="py-front">
+            <h3 class="py-name">devenui</h3>
+            <div class="py-sub">Desktop Workstation &amp; All Engines</div>
+            <ul class="py-points">
+              <li><span>&mdash;</span>Interactive SLD &amp; Substation View</li>
+              <li><span>&mdash;</span>GIS Map &amp; Spreadsheet DB Editor</li>
+              <li><span>&mdash;</span>Format Converter &amp; Vector Print Export</li>
+              <li><span>&mdash;</span>Launch from terminal: <b>devenui</b></li>
+            </ul>
+            <div class="pip-line">
+              <span><span class="prompt">&gt;</span>pip install devenui</span>
+              <button class="copy-link" type="button" onclick="cpCmd('pip install devenui', this)">Copy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="py-col">
+          <div class="py-watermark" aria-hidden="true">import devenpy
+case = devenpy.PyCase()
+case.load_rawx("cases/bench.rawx")
+status = case.solve_load_flow(method="nr", tol=1e-5)
+scs = case.solve_short_circuit(fault_bus=1, fault_type="3phase")
+pv = case.solve_pv_analysis(bus_id=4, p_min_mw=0, p_max_mw=150)
+hc = case.solve_hosting_capacity(candidates=[...], rating_set="rate_a")
+case.export_rawx("cases/out.rawx")
+case.save_deven("cases/bench.deven")</div>
+          <div class="py-front">
+            <h3 class="py-name">devenpy</h3>
+            <div class="py-sub">Sparse Solver Engine &amp; Python Automation</div>
+            <div class="py-flow">
+              <div class="py-step">
+                <b>script.py</b>
+                <span>import devenpy<br/>solve_load_flow()</span>
+              </div>
+              <div class="py-arr">&rarr;</div>
+              <div class="py-step engine">
+                <b>devenpy</b>
+                <span>Rust Engine<br/>KLU + Rayon</span>
+              </div>
+              <div class="py-arr">&rarr;</div>
+              <div class="py-step">
+                <b>Outputs</b>
+                <span>.xlsx &middot; .csv<br/>.json &middot; .pdf</span>
+              </div>
+            </div>
+            <p class="py-note">Automate case edits, loops, contingencies, voltage studies, and batch reports directly from Python.</p>
+            <div class="pip-line">
+              <span><span class="prompt">&gt;</span>pip install devenpy</span>
+              <button class="copy-link" type="button" onclick="cpCmd('pip install devenpy', this)">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-bar">
+      <a href="documents/DevEN_User_Manual.pdf"><b>User Manual</b><span>UI, SLD, GIS &amp; database</span></a>
+      <a href="documents/DevEN_Technical_Reference_Manual.pdf"><b>Technical Reference</b><span>Formulas &amp; methods</span></a>
+      <a href="documents/DevEN_API_Reference_devenpy.pdf"><b>API Reference</b><span>devenpy scripting guide</span></a>
+      <a href="documents/DevEN_Format_Conversion_Guide.pdf"><b>Conversion Guide</b><span>Format &harr; .pscx</span></a>
+    </div>
+
+    <div class="foot">
+      <div>DevEN &middot; Develop Electric Network &middot; Bengaluru, India</div>
+      <div>
+        <a href="https://github.com/DevEN-PS/DevEN">GitHub</a>
+        <a href="https://github.com/DevEN-PS/PSSE-X-PSCAD-Conversion">Conversion Repo</a>
+        <a href="https://pypi.org/project/devenui/">PyPI: devenui</a>
+        <a href="https://pypi.org/project/devenpy/">PyPI: devenpy</a>
+        <a href="mailto:devarajedeva2002@gmail.com">devarajedeva2002@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function cpCmd(t, b) {
+      var done = function() {
+        var o = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(function() { b.textContent = o; }, 1200);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done).catch(done);
+      } else {
+        done();
+      }
+    }
+  </script>
+</body>
+</html>
