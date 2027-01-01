@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://deven-ps.github.io/DevEN/sitemap.xml
