@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Chapter 7 — Code Studio &amp; DevEN AI Assistant — DevEN UI Manual</title><style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; color: #111827; background: #F3F4F6; line-height: 1.4; }
+  .nav-bar { position: sticky; top: 0; z-index: 20; background: #107C41; color: #fff; padding: 9px 20px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.14); flex-wrap: wrap; }
+  .nav-bar a { color: #fff; text-decoration: none; font-size: 11px; padding: 4px 9px; border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; }
+  .nav-bar a:hover { background: rgba(255,255,255,0.18); }
+  .nav-bar .spacer { flex: 1; }
+  .page { max-width: 1260px; margin: 18px auto; background: #fff; border: 1px solid #D1D5DB; border-radius: 6px; padding: 22px 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+  .chap-hdr { border-bottom: 3px solid #107C41; padding-bottom: 8px; margin-bottom: 14px; }
+  .chap-hdr h1 { margin: 0 0 3px; font-size: 21px; color: #0F172A; }
+  .chap-hdr p { margin: 0; font-size: 12px; color: #4B5563; }
+  .key-strip { display: flex; gap: 16px; font-size: 11px; margin: 0 0 14px; padding: 6px 10px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 4px; align-items: center; }
+  .shot-block { margin-bottom: 24px; page-break-inside: avoid; }
+  .shot-block h2 { font-size: 14px; color: #107C41; margin: 0 0 8px; border-left: 4px solid #B91C1C; padding-left: 9px; display: flex; justify-content: space-between; align-items: baseline; }
+  .shot-count { font-size: 10px; font-weight: 600; color: #6B7280; }
+  .shot-img { width: 100%; height: auto; border: 1px solid #CBD5E1; border-radius: 4px; display: block; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px; margin-top: 8px; font-size: 10.2px; }
+  .leg-row { display: flex; align-items: flex-start; gap: 6px; padding: 3px 5px; border-bottom: 1px solid #F1F5F9; break-inside: avoid; }
+  .leg-row.reused { background: #F0F9FF; border-bottom-color: #E0F2FE; }
+  .badge-num { display: inline-flex; min-width: 24px; height: 18px; padding: 0 5px; border-radius: 999px; background: #B91C1C; color: #fff; font-weight: 700; font-size: 9px; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .badge-num.ref { background: #0284C7; }
+  .leg-type { display: inline-block; font-size: 8.5px; font-weight: 700; color: #107C41; background: #E6F2EA; border-radius: 2px; padding: 0 4px; margin-right: 4px; text-transform: uppercase; }
+  .leg-type.ref { color: #0369A1; background: #E0F2FE; }
+  .leg-lbl { font-weight: 700; color: #0F172A; }
+  .leg-det { color: #4B5563; display: block; font-size: 9.6px; }
+  .leg-det a { color: #0284C7; text-decoration: none; font-weight: 600; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; margin-top: 14px; }
+  .toc-card { display: block; text-decoration: none; color: inherit; background: #FAFAFA; border: 1px solid #D1D5DB; border-left: 4px solid #107C41; border-radius: 5px; padding: 12px 15px; }
+  .toc-card:hover { background: #E6F2EA; }
+  .toc-card h3 { margin: 0 0 4px; font-size: 13px; color: #0F172A; }
+  .toc-card p { margin: 0; font-size: 10.8px; color: #4B5563; }
+  .idx-table { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+  .idx-table th, .idx-table td { border: 1px solid #E2E8F0; padding: 4px 7px; text-align: left; vertical-align: top; }
+  .idx-table th { background: #F1F5F9; font-weight: 700; position: sticky; top: 44px; }
+  .cover { text-align: center; padding: 42px 24px 30px; border-bottom: 2px solid #E5E7EB; margin-bottom: 16px; }
+  .page-break { page-break-after: always; }
+  @media print {
+    body { background: #fff; }
+    .nav-bar { display: none !important; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 6px 8px; }
+    .legend-grid { grid-template-columns: repeat(3, 1fr); font-size: 8.8px; }
+    @page { size: A4 landscape; margin: 7mm; }
+  }
+</style></head><body>
+        <nav class="nav-bar"><b>DevEN UI Manual</b><a href="index.html">Contents</a><a href="14_master_index.html">Master Index</a><a href="full_manual.html">Full View</a><span class="spacer"></span><a href="06_results_and_sheets.html">← Prev</a><a href="08_select_bus_and_ss.html">Next →</a></nav>
+        <div class="page">
+    <div class="chap-hdr"><h1>Chapter 7 — Code Studio &amp; DevEN AI Assistant</h1><p>Script toolbar, editor tabs, AI sidebar, live DB response cards, LFA confirmation &amp; composer chips.</p></div>
+    <div class="key-strip">
+  <span><span class="badge-num">N</span> <b>Red badge</b> = First appearance (explained in full here)</span>
+  <span><span class="badge-num ref">N</span> <b>Blue badge (dashed box)</b> = Reused control (same global ID — cross-referenced to its first definition)</span>
+</div>
+    <section class="shot-block" id="07a_code_studio">
+      <h2><span>Fig. 7.1 — Code Studio (.dvs / .py)</span><span class="shot-count">7 new · 0 reused (7 total visible)</span></h2>
+      <img class="shot-img" src="images/07a_code_studio.png" alt="Fig. 7.1 — Code Studio (.dvs / .py)" />
+      <div class="legend-grid">
+        <div class="leg-row"><span class="badge-num">443</span><div><span class="leg-type">Button</span><span class="leg-lbl">Open</span><span class="leg-det">Open existing .dvs / .py script.</span></div></div><div class="leg-row"><span class="badge-num">444</span><div><span class="leg-type">Button</span><span class="leg-lbl">+ New</span><span class="leg-det">Create new blank script tab.</span></div></div><div class="leg-row"><span class="badge-num">445</span><div><span class="leg-type">Button</span><span class="leg-lbl">Save</span><span class="leg-det">Save active script.</span></div></div><div class="leg-row"><span class="badge-num">446</span><div><span class="leg-type">Button</span><span class="leg-lbl">Save As</span><span class="leg-det">Save active script under a new filename.</span></div></div><div class="leg-row"><span class="badge-num">447</span><div><span class="leg-type">Button</span><span class="leg-lbl">▶ Run</span><span class="leg-det">Executes the active .dvs automation script line-by-line against the current case (must start with # format_version: 1) and streams output into the Process and Report tabs.</span></div></div><div class="leg-row"><span class="badge-num">448</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">texas_gis_all_exports.dvs</span><span class="leg-det">Active script tab.</span></div></div><div class="leg-row"><span class="badge-num">449</span><div><span class="leg-type">Text Area</span><span class="leg-lbl">Script / text editor</span><span class="leg-det">Monospace script editor with synchronized line-number gutter and inline .dvs command autocomplete chips (e.g. open, solve, map.view, map.export_pdf, sld.draw).</span></div></div>
+      </div>
+    </section>
+<section class="shot-block" id="07b_deven_ai">
+      <h2><span>Fig. 7.2 — DevEN AI Assistant</span><span class="shot-count">23 new · 0 reused (23 total visible)</span></h2>
+      <img class="shot-img" src="images/07b_deven_ai.png" alt="Fig. 7.2 — DevEN AI Assistant" />
+      <div class="legend-grid">
+        <div class="leg-row"><span class="badge-num">450</span><div><span class="leg-type">Button</span><span class="leg-lbl">+ New chat</span><span class="leg-det">Starts a fresh conversation thread.</span></div></div><div class="leg-row"><span class="badge-num">451</span><div><span class="leg-type">Button</span><span class="leg-lbl">Hide Chats</span><span class="leg-det">Collapses or expands the left chat history sidebar.</span></div></div><div class="leg-row"><span class="badge-num">452</span><div><span class="leg-type">Button</span><span class="leg-lbl">+ New</span><span class="leg-det">New chat.</span></div></div><div class="leg-row"><span class="badge-num">453</span><div><span class="leg-type">Button</span><span class="leg-lbl">Expand</span><span class="leg-det">Expands the AI tab across the full workspace or docks it back.</span></div></div><div class="leg-row"><span class="badge-num">454</span><div><span class="leg-type">Button</span><span class="leg-lbl">Settings</span><span class="leg-det">Opens DevEN AI Settings (ONNX runtime DLL, model paths, thresholds).</span></div></div><div class="leg-row"><span class="badge-num">455</span><div><span class="leg-type">Input</span><span class="leg-lbl">+ New chat</span><span class="leg-det">Filters saved chat history by keyword.</span></div></div><div class="leg-row"><span class="badge-num">456</span><div><span class="leg-type">Chat Item</span><span class="leg-lbl">Count buses by kV &amp; Area⋯</span><span class="leg-det">Saved chat thread (double-click to rename, right-click for Open/Rename/Delete).</span></div></div><div class="leg-row"><span class="badge-num">457</span><div><span class="leg-type">Chat Item</span><span class="leg-lbl">Run Load Flow check⋯</span><span class="leg-det">Saved chat thread.</span></div></div><div class="leg-row"><span class="badge-num">458</span><div><span class="leg-type">Chat Item</span><span class="leg-lbl">CEA Grid Code limits⋯</span><span class="leg-det">Saved chat thread.</span></div></div><div class="leg-row"><span class="badge-num">459</span><div><span class="leg-type">Button</span><span class="leg-lbl">Apply Changes</span><span class="leg-det">Executes the previewed .dvs command block generated by the AI assistant against the active database/solver.</span></div></div><div class="leg-row"><span class="badge-num">460</span><div><span class="leg-type">Button</span><span class="leg-lbl">→ Code Studio</span><span class="leg-det">Sends the generated .dvs snippet straight into Code Studio for review, editing, or saving.</span></div></div><div class="leg-row"><span class="badge-num">461</span><div><span class="leg-type">Button</span><span class="leg-lbl">→ Output Bar</span><span class="leg-det">Prints the AI response or snippet directly into the Output Bar.</span></div></div><div class="leg-row"><span class="badge-num">462</span><div><span class="leg-type">Button</span><span class="leg-lbl">Continue (Run LFA)</span><span class="leg-det">Runs Load Flow immediately using the displayed settings summary (shown by the AI safety confirmation before executing studies).</span></div></div><div class="leg-row"><span class="badge-num">463</span><div><span class="leg-type">Button</span><span class="leg-lbl">Edit Settings</span><span class="leg-det">Opens Study Settings → LFA so you can adjust tolerance, iterations, or controls before running Load Flow.</span></div></div><div class="leg-row"><span class="badge-num">464</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Count buses</span><span class="leg-det">Quick query chip: bus counts by kV/Area/Owner.</span></div></div><div class="leg-row"><span class="badge-num">465</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Run LFA</span><span class="leg-det">Quick chip: run LFA.</span></div></div><div class="leg-row"><span class="badge-num">466</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Overloaded lines</span><span class="leg-det">Quick chip: list overloaded branches.</span></div></div><div class="leg-row"><span class="badge-num">467</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Voltage violations</span><span class="leg-det">Quick chip: voltage violations.</span></div></div><div class="leg-row"><span class="badge-num">468</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Add cap 5 MVar</span><span class="leg-det">Quick chip: generate shunt capacitor .dvs.</span></div></div><div class="leg-row"><span class="badge-num">469</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Draw SLD 1001</span><span class="leg-det">Quick chip: draw SLD for bus 1001.</span></div></div><div class="leg-row"><span class="badge-num">470</span><div><span class="leg-type">Option Pill</span><span class="leg-lbl">Reset</span><span class="leg-det">Quick chip: reset prompt.</span></div></div><div class="leg-row"><span class="badge-num">471</span><div><span class="leg-type">Input</span><span class="leg-lbl">Ask DevEN AI (live DB counts, load flow, .dvs commands)...</span><span class="leg-det">Natural-language prompt box routed locally through the MiniLM embedding encoder + command router. Reads your live edited DB so counts and violation answers reflect changes immediately.</span></div></div><div class="leg-row"><span class="badge-num">472</span><div><span class="leg-type">Button</span><span class="leg-lbl">Send</span><span class="leg-det">Send prompt.</span></div></div>
+      </div>
+    </section>
+  </div>
+      </body></html>

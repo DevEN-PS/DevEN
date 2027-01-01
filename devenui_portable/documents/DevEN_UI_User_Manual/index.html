@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>DevEN UI Manual</title><style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Tahoma, sans-serif; color: #111827; background: #F3F4F6; line-height: 1.4; }
+  .nav-bar { position: sticky; top: 0; z-index: 20; background: #107C41; color: #fff; padding: 9px 20px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.14); flex-wrap: wrap; }
+  .nav-bar a { color: #fff; text-decoration: none; font-size: 11px; padding: 4px 9px; border: 1px solid rgba(255,255,255,0.35); border-radius: 3px; }
+  .nav-bar a:hover { background: rgba(255,255,255,0.18); }
+  .nav-bar .spacer { flex: 1; }
+  .page { max-width: 1260px; margin: 18px auto; background: #fff; border: 1px solid #D1D5DB; border-radius: 6px; padding: 22px 26px; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+  .chap-hdr { border-bottom: 3px solid #107C41; padding-bottom: 8px; margin-bottom: 14px; }
+  .chap-hdr h1 { margin: 0 0 3px; font-size: 21px; color: #0F172A; }
+  .chap-hdr p { margin: 0; font-size: 12px; color: #4B5563; }
+  .key-strip { display: flex; gap: 16px; font-size: 11px; margin: 0 0 14px; padding: 6px 10px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 4px; align-items: center; }
+  .shot-block { margin-bottom: 24px; page-break-inside: avoid; }
+  .shot-block h2 { font-size: 14px; color: #107C41; margin: 0 0 8px; border-left: 4px solid #B91C1C; padding-left: 9px; display: flex; justify-content: space-between; align-items: baseline; }
+  .shot-count { font-size: 10px; font-weight: 600; color: #6B7280; }
+  .shot-img { width: 100%; height: auto; border: 1px solid #CBD5E1; border-radius: 4px; display: block; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+  .legend-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 14px; margin-top: 8px; font-size: 10.2px; }
+  .leg-row { display: flex; align-items: flex-start; gap: 6px; padding: 3px 5px; border-bottom: 1px solid #F1F5F9; break-inside: avoid; }
+  .leg-row.reused { background: #F0F9FF; border-bottom-color: #E0F2FE; }
+  .badge-num { display: inline-flex; min-width: 24px; height: 18px; padding: 0 5px; border-radius: 999px; background: #B91C1C; color: #fff; font-weight: 700; font-size: 9px; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+  .badge-num.ref { background: #0284C7; }
+  .leg-type { display: inline-block; font-size: 8.5px; font-weight: 700; color: #107C41; background: #E6F2EA; border-radius: 2px; padding: 0 4px; margin-right: 4px; text-transform: uppercase; }
+  .leg-type.ref { color: #0369A1; background: #E0F2FE; }
+  .leg-lbl { font-weight: 700; color: #0F172A; }
+  .leg-det { color: #4B5563; display: block; font-size: 9.6px; }
+  .leg-det a { color: #0284C7; text-decoration: none; font-weight: 600; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; margin-top: 14px; }
+  .toc-card { display: block; text-decoration: none; color: inherit; background: #FAFAFA; border: 1px solid #D1D5DB; border-left: 4px solid #107C41; border-radius: 5px; padding: 12px 15px; }
+  .toc-card:hover { background: #E6F2EA; }
+  .toc-card h3 { margin: 0 0 4px; font-size: 13px; color: #0F172A; }
+  .toc-card p { margin: 0; font-size: 10.8px; color: #4B5563; }
+  .idx-table { width: 100%; border-collapse: collapse; font-size: 10.2px; }
+  .idx-table th, .idx-table td { border: 1px solid #E2E8F0; padding: 4px 7px; text-align: left; vertical-align: top; }
+  .idx-table th { background: #F1F5F9; font-weight: 700; position: sticky; top: 44px; }
+  .cover { text-align: center; padding: 42px 24px 30px; border-bottom: 2px solid #E5E7EB; margin-bottom: 16px; }
+  .page-break { page-break-after: always; }
+  @media print {
+    body { background: #fff; }
+    .nav-bar { display: none !important; }
+    .page { max-width: none; margin: 0; border: none; box-shadow: none; padding: 6px 8px; }
+    .legend-grid { grid-template-columns: repeat(3, 1fr); font-size: 8.8px; }
+    @page { size: A4 landscape; margin: 7mm; }
+  }
+</style></head><body>
+      <nav class="nav-bar"><b>DevEN UI Manual</b><span class="spacer"></span><a href="14_master_index.html">Master Index</a><a href="full_manual.html">Full View</a></nav>
+      <div class="page">
+        <div class="cover">
+          <img src="images/DevEN.png" width="74" height="74" style="border-radius:12px;border:1px solid #D1D5DB;margin-bottom:10px"/>
+          <h1 style="font-size:30px;margin:0;color:#107C41">DevEN UI Manual</h1>
+          <p style="font-size:13.5px;color:#4B5563;margin:8px 0 14px">Every menu, toolbar icon, tab, sub-tab, study, element editor &amp; popup with continuous global IDs <b>#1 – #1384</b> (shared controls reuse their exact ID in blue!).</p>
+          <a href="full_manual.html" style="display:inline-block;background:#107C41;color:#fff;text-decoration:none;padding:9px 20px;border-radius:4px;font-weight:700;font-size:13px;margin-right:8px">Open Full View</a>
+          <a href="14_master_index.html" style="display:inline-block;background:#0284C7;color:#fff;text-decoration:none;padding:9px 18px;border-radius:4px;font-weight:700;font-size:13px">Master Index</a>
+        </div>
+        <div class="key-strip">
+  <span><span class="badge-num">N</span> <b>Red badge</b> = First appearance (explained in full here)</span>
+  <span><span class="badge-num ref">N</span> <b>Blue badge (dashed box)</b> = Reused control (same global ID — cross-referenced to its first definition)</span>
+</div>
+        <div style="font-size:12.5px;color:#374151;margin-bottom:6px"><b>13 Chapters + Master Index · 86 Annotated 2880×1800 PNGs · 1384 Unique Global Controls (2,316 total callouts · 303 reused cross-references)</b></div>
+        <div class="toc-grid">
+          <a class="toc-card" href="01_main_shell.html"><h3>Chapter 1 — Main Workstation Shell, Elements Tree &amp; Split Screen</h3><p>Top menu &amp; quick-view icon bar, Elements Tree (top &amp; scrolled bottom), Chrome tabs, Outbar, CMD bar, Status bar, and Dual Split Screen.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">3 fig(s) · 74 new / 38 reused →</div></a><a class="toc-card" href="02_all_menus.html"><h3>Chapter 2 — All Top Menus &amp; Study Engine Dropdown</h3><p>File, Edit, View (with SLD &amp; Result Sheets flyouts), Tools, Settings, Help &amp; the Study Engine Picker.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">7 fig(s) · 70 new / 0 reused →</div></a><a class="toc-card" href="03_db_spreadsheet.html"><h3>Chapter 3 — DB Spreadsheet Editor (All 32 Sheet Tabs)</h3><p>Formula bar, AutoFilter, alignment, CAD Edit, Harmonics, Auto TRF GPS, columns &amp; bottom sheet bar (scrolled right too).</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">2 fig(s) · 65 new / 18 reused →</div></a><a class="toc-card" href="04_sld_modes.html"><h3>Chapter 4 — Single-Line Diagram (Bus, SS &amp; 40-Block EMT)</h3><p>Top bar, 28 left Bus tools, 26 right tools, 10 2D Drawing tools, Graph Meter, SS mode &amp; all 40 EMT blocks.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">3 fig(s) · 105 new / 40 reused →</div></a><a class="toc-card" href="05_gis_map.html"><h3>Chapter 5 — GIS Map Workspace</h3><p>All 22 toolbar controls, search, live lat/lon/zoom, scale bar, attribution &amp; zoom buttons.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">1 fig(s) · 27 new / 0 reused →</div></a><a class="toc-card" href="06_results_and_sheets.html"><h3>Chapter 6 — Results Analytics &amp; Result Sheets</h3><p>LFA (11 sub-tabs + Custom DLL), SCS (8 sub-tabs), P-V / Q-V, Dynamics (RMS) &amp; Result Sheets.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">6 fig(s) · 101 new / 59 reused →</div></a><a class="toc-card" href="07_code_and_ai.html"><h3>Chapter 7 — Code Studio &amp; DevEN AI Assistant</h3><p>Script toolbar, editor tabs, AI sidebar, live DB response cards, LFA confirmation &amp; composer chips.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">2 fig(s) · 30 new / 0 reused →</div></a><a class="toc-card" href="08_select_bus_and_ss.html"><h3>Chapter 8 — Select Bus (NEW Multi-Filters) &amp; Select Substation</h3><p>Shared Area / Zone / Owner / Voltage multi-select controls reuse their exact numbers across SLD and GIS modes (blue = reused).</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">4 fig(s) · 41 new / 40 reused →</div></a><a class="toc-card" href="09_study_settings_all_11.html"><h3>Chapter 9 — Study Settings Popup (All 11 Studies + 4 Sub-Popups)</h3><p>Notice the 11 Study Switcher Pills, Save &amp; Run buttons turn BLUE (reusing their global IDs from Fig. 9.1) on every study tab!</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">16 fig(s) · 245 new / 182 reused →</div></a><a class="toc-card" href="10_sld_settings_all_tabs.html"><h3>Chapter 10 — SLD Settings Popup (Bus &amp; SS × All 5 Sub-Tabs)</h3><p>Shared Mode/Color/Bus-SS/Sub-Tab header controls reuse their blue global IDs across all 7 views.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">7 fig(s) · 148 new / 277 reused →</div></a><a class="toc-card" href="11_map_popups_and_sld_print.html"><h3>Chapter 11 — GIS Map Settings, All 4 Filter Tabs, Export &amp; SLD Print</h3><p>Includes scrolled bottom Layout &amp; Overlays section of GIS Map Export so nothing is hidden below the fold!</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">10 fig(s) · 173 new / 152 reused →</div></a><a class="toc-card" href="12_data_elements_and_tools.html"><h3>Chapter 12 — Data, Tools &amp; Universal Element Edit Popups</h3><p>Conversion, Excel I/O, Harmonic Editor, KCL/SCS Reports, Dynamic Model/Toggle, Auto-Layout, Bus, Branch &amp; Universal 32-Sheet Element Inspector across Buses / Generators / Lines / Transformers!</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">14 fig(s) · 228 new / 101 reused →</div></a><a class="toc-card" href="13_utility_and_confirm_popups.html"><h3>Chapter 13 — Settings, Automation, Utility &amp; Confirmation Popups</h3><p>AI Settings, App Fonts, Record Setup, Script Trust, SLD Annotation, Report Slice, Shortcuts, About &amp; all 3 Confirm dialogs.</p><div style="margin-top:6px;font-size:10px;color:#107C41;font-weight:700">11 fig(s) · 77 new / 25 reused →</div></a>
+          <a class="toc-card" style="border-left-color:#0284C7" href="14_master_index.html"><h3>Master Global Index &amp; All 32 DB Schemas</h3><p>Complete lookup table #1–#1384 showing first definition and every figure where each shared control appears, plus all 32 spreadsheet schemas.</p><div style="margin-top:6px;font-size:10px;color:#0284C7;font-weight:700">1384 unique entries + 32 schemas →</div></a>
+        </div>
+      </div>
+    </body></html>

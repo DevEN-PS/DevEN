@@ -98,8 +98,9 @@ deven_solve.exe IEEE14.deven --study scs --output IEEE14_scs.json
 
 ---
 
-## PDF Manuals (`documents/`)
+## Manuals & Guides (`documents/`)
 
+- [**DevEN UI User Manual**](documents/DevEN%20UI%20User%20Manual.html) — Interactive visual guide covering every menu, toolbar icon, tab, study & popup
 - [**DevEN_Technical_Reference_Manual.pdf**](documents/DevEN_Technical_Reference_Manual.pdf) — Full formulas, element-by-element data schemas, admittance/sequence/harmonic/arc-flash/contingency/P-V/Q-V/HC/RMS/EMT equations
 - [**DevEN_User_Manual.pdf**](documents/DevEN_User_Manual.pdf) — `devenui` workstation guide, SLD rules, shortcuts, plugins, CLI flags
 - [**DevEN_API_Reference_devenpy.pdf**](documents/DevEN_API_Reference_devenpy.pdf) — Complete 27-page `devenpy` `PyCase` API & theory manual (element editing, study equations, report exports, `deven_solve.exe` CLI & Python workflows)
